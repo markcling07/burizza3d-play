@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from './vendor/addons/loaders/GLTFLoader.js';
 import { clone as cloneRig } from './vendor/addons/utils/SkeletonUtils.js';
 import { makeShot, animate, softDot, LOOKS, LOBS, FACES_YOU } from './shots.js';
+import { makeEffects } from './effects.js';
 import { dress, grainOn } from './finish.js';
 
 const HERE = new URL('.', import.meta.url).href;
@@ -191,7 +192,7 @@ const pxPerUnit = (p) => H / (2 * TAN * Math.max(1, look.subVectors(p, camera.po
 const loader = new GLTFLoader(), files = new Map();
 const fileFor = (id) => { if (!files.has(id)) files.set(id, loader.loadAsync(`${HERE}models/${id}.glb`)); return files.get(id); };
 const discGeo = new THREE.RingGeometry(.78, 1, 40).rotateX(-Math.PI / 2);
-const now = () => performance.now() / 1000;
+const now = () => performance.now() / 1000, dark = new THREE.Color(0);
 const tumble = new THREE.Quaternion(), sideways = new THREE.Vector3(1, 0, 0);
 const pace = () => speedNow();
 const v0 = new THREE.Vector3(), v1 = new THREE.Vector3();
@@ -389,7 +390,7 @@ class Hero {
     this.model.position.y = this.lift + up / ppu / s;
 
     const seen = +bs.opacity * +getComputedStyle(el).opacity;
-    this.model.visible = seen > .3 && !cls.contains('boxed') && !cls.contains('apart') && this.lift < 12;
+    this.model.visible = seen > .3 && !/\b(boxed|apart|bunkered|breaking|lee)\b/.test(el.className) && this.lift < 12;
 
     // running, facing, falling, standing back up
     const vx = this.px == null ? 0 : (x - this.px) / Math.max(dt, .004);
@@ -420,7 +421,8 @@ class Hero {
     for (const { m, glow, power } of this.mats) {
       if (!glow) continue;
       const f = this.flash;
-      m.emissive.setRGB(glow.r * power + f + heat * .3, glow.g * power + f + heat * .06 + (undying ? .22 : 0) + (frozen ? .12 : 0), glow.b * power + f + (undying ? .08 : 0) + (frozen ? .3 : 0));
+      const c = this.tint || dark;                           // the light its fire, poison or fury throws on it (effects.js)
+      m.emissive.setRGB(glow.r * power + f + heat * .3 + c.r, glow.g * power + f + heat * .06 + (undying ? .22 : 0) + (frozen ? .12 : 0) + c.g, glow.b * power + f + (undying ? .08 : 0) + (frozen ? .3 : 0) + c.b);
       m.emissiveIntensity = 1;
     }
     // the ring underfoot: gold for whoever is acting, red or green for a target you can pick
@@ -614,6 +616,7 @@ function clearSky() {
   for (const s of swords) s.root.visible = false;
   for (const s of storms.splice(0)) s.mesh.removeFromParent();
   lamp.intensity = 0;
+  effects.clear();
 }
 const p0 = new THREE.Vector3(), p1 = new THREE.Vector3(), step = new THREE.Vector3();
 function fly(frame, dt) {
@@ -804,6 +807,10 @@ wrap('zap', (old) => async function (from, to) {
   await pause(sec);
 });
 
+/* ---------- fire, auras, beams, waves: see effects.js ---------- */
+const effects = makeEffects({ arena, scene, camera, heroes, groundAt, seenAt, pxPerUnit, unitDepth, unitScale, nearest, strikeBolt, cloneRig, field: () => ({ W, H }), isOn: () => on && state.screen === 'battle', thrift: () => given > 0 });
+for (const name of ['headLaser', 'weldBeam']) wrap(name, (old) => function (u, t, ...rest) { effects.pairs.beam = { u, t }; return old(u, t, ...rest); });
+
 /* ---------- the loop ---------- */
 let on = (() => { try { return localStorage.getItem('burizza3d') !== '0'; } catch { return true; } })();
 let last = 0, frames = 0, fps = 0, fpsAt = 0;
@@ -840,6 +847,7 @@ function tick(ms) {
   syncField();
   for (const h of heroes.values()) { const el = h && actorEl(h.u); if (el) h.sync(el, frame, dt); }
   try { fly(frame, dt); } catch (e) { if (!fly.told) { fly.told = true; console.error(e); } }
+  effects.frame(dt);
   renderer.shadowMap.needsUpdate = (turn = !turn);       // shadows move at half speed: nobody sees it, and they cost as much as the picture
   renderer.render(scene, camera);
   ease(dt);
@@ -858,5 +866,6 @@ function show(v) {
 }
 btn.onclick = () => { show(!on); try { localStorage.setItem('burizza3d', on ? '1' : '0'); } catch { /* not saved, still switched */ } };
 show(on);
+effects.warm(renderer);
 requestAnimationFrame(tick);
-window.B3D = { heroes, flying, storms, swords, scene, camera, renderer, THREE, INFO, get fps() { return fps; }, get on() { return on; } };   // for testing
+window.B3D = { effects, heroes, flying, storms, swords, scene, camera, renderer, THREE, INFO, get fps() { return fps; }, get on() { return on; } };   // for testing

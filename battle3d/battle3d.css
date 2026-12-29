@@ -15,3 +15,12 @@
 /* What flies is 3D (see "what flies" in battle3d.js). Hidden, not removed: the game still moves these and times the hit by them. */
 .arena.on3d > .proj, .arena.on3d > .discSaw, .arena.on3d > .kissheart > .kh-big { visibility: hidden; }
 .arena.on3d :is(.volley, .barrier, .strayBlades, .lodged-sword, .bladeMark) svg { opacity: 0; }
+/* Skill effects and auras are 3D (effects.js). The drawings stay on the page, unseen: their coming and going is what starts and ends the 3D ones. */
+.arena.on3d > :is(.bloodcloud, .gfire, .ucground, .bolt, .tethers, .chains, .firewave, .slamwave, .punchring, .gravegust, .steamjet, .steamcloud, .steampuff, .watersweep, .ricospark, .muzzle-fire, .muzzle-smoke,
+  .stormflash, .lasersight, .graveshine, .rites-drop, .grindSparks, .drillTrack, .drillHub, .drillExit, .ucut, .ucutDust, .bloodDrop, .bloodSplat, .kh-shed, .sxFlicker, .sxWing, .flak-cloud, .coffinfly,
+  .cloneflit, .matrixclone, .revWrenches, .clone-slash, .twin-x-slash, .matrix-slash) { visibility: hidden !important; }
+.arena.on3d > .kissheart { visibility: hidden; }
+.arena.on3d .unit.has3d .body > :is(.burst, .slashArc, .sawRip, .ropebind, .rites, .box, .mound, .anchors, .bkrCracks, .bkrRubble) { visibility: hidden !important; }
+.arena.on3d .unit.has3d .upic > :is(.stfx, .mistfog, .weakenfx, .blindfx, .regenfx, .empowerfx, .charmfx, .hastefx, .leakfx, .eyeglow, .sawRig) { display: none !important; }
+.arena.on3d .unit.has3d .upic::before, .arena.on3d .unit.has3d .upic::after { display: none !important; }
+.arena.on3d .unit.has3d .body { filter: none !important; }
