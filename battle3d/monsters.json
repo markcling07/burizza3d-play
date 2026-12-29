@@ -1,0 +1,1323 @@
+{
+ "cinderbat": {
+  "id": "cinderbat",
+  "tall": 0.975,
+  "stands": 3.777,
+  "from": "head",
+  "moves": {
+   "attack": {
+    "name": "Bite",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "emberscreech": {
+    "name": "Ember Screech",
+    "anim": "grand",
+    "at": [
+     18
+    ]
+   }
+  }
+ },
+ "ashcrawler": {
+  "id": "ashcrawler",
+  "tall": 0.636,
+  "stands": 2.55,
+  "from": "head",
+  "moves": {
+   "attack": {
+    "name": "Fang",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "venomfang": {
+    "name": "Venom Fang",
+    "anim": "heavy",
+    "at": [
+     14
+    ]
+   },
+   "webshot": {
+    "name": "Web Shot",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   }
+  }
+ },
+ "magmaslime": {
+  "id": "magmaslime",
+  "tall": 0.636,
+  "stands": 1.71,
+  "from": "jaw",
+  "moves": {
+   "attack": {
+    "name": "Slam",
+    "anim": "attack",
+    "at": [
+     15
+    ]
+   },
+   "lavaspit": {
+    "name": "Lava Spit",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   }
+  }
+ },
+ "bonerattler": {
+  "id": "bonerattler",
+  "tall": 0.954,
+  "stands": 4.54,
+  "moves": {
+   "attack": {
+    "name": "Pick Swing",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "rustycleave": {
+    "name": "Rusty Cleave",
+    "anim": "grand",
+    "at": [
+     18
+    ]
+   }
+  }
+ },
+ "glowcap": {
+  "id": "glowcap",
+  "tall": 0.763,
+  "stands": 3.891,
+  "moves": {
+   "attack": {
+    "name": "Spore Puff",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "mendingspores": {
+    "name": "Mending Spores",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "blindingspores": {
+    "name": "Blinding Spores",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "cavetroll": {
+  "id": "cavetroll",
+  "tall": 0.912,
+  "stands": 3.877,
+  "moves": {
+   "attack": {
+    "name": "Club",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "boulderslam": {
+    "name": "Boulder Slam",
+    "anim": "heavy",
+    "at": [
+     18
+    ]
+   }
+  }
+ },
+ "cryptghoul": {
+  "id": "cryptghoul",
+  "tall": 0.806,
+  "stands": 4.322,
+  "moves": {
+   "attack": {
+    "name": "Claw",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "rottenclaws": {
+    "name": "Rotten Claws",
+    "anim": "heavy",
+    "at": [
+     14
+    ]
+   }
+  }
+ },
+ "wraith": {
+  "id": "wraith",
+  "tall": 0.912,
+  "stands": 4.591,
+  "moves": {
+   "attack": {
+    "name": "Chill Touch",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "souldrain": {
+    "name": "Soul Drain",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "wail": {
+    "name": "Wail",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "clockspider": {
+  "id": "clockspider",
+  "tall": 0.763,
+  "stands": 3.096,
+  "from": "head",
+  "moves": {
+   "attack": {
+    "name": "Saw Bite",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "shortcircuit": {
+    "name": "Short Circuit",
+    "anim": "heavy",
+    "at": [
+     14
+    ]
+   }
+  }
+ },
+ "rustgolem": {
+  "id": "rustgolem",
+  "tall": 0.912,
+  "stands": 4.045,
+  "moves": {
+   "attack": {
+    "name": "Iron Fist",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "rustslam": {
+    "name": "Rust Slam",
+    "anim": "heavy",
+    "at": [
+     18
+    ]
+   }
+  }
+ },
+ "emberimp": {
+  "id": "emberimp",
+  "tall": 0.7,
+  "stands": 4.388,
+  "moves": {
+   "attack": {
+    "name": "Spark",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "firebolt": {
+    "name": "Firebolt",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "cinderrain": {
+    "name": "Cinder Rain",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "ashdrake": {
+  "id": "ashdrake",
+  "tall": 0.89,
+  "stands": 3.154,
+  "from": "jaw",
+  "moves": {
+   "attack": {
+    "name": "Tail Lash",
+    "anim": "attack",
+    "at": [
+     15
+    ]
+   },
+   "scorchingbreath": {
+    "name": "Scorching Breath",
+    "anim": "grand",
+    "at": [
+     22
+    ]
+   }
+  }
+ },
+ "abbot": {
+  "id": "abbot",
+  "tall": 0.996,
+  "stands": 4.566,
+  "moves": {
+   "attack": {
+    "name": "Censer Swing",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "drowningcurse": {
+    "name": "Drowning Curse",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "raisethedrowned": {
+    "name": "Raise the Drowned",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "blacktide": {
+    "name": "Black Tide",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "ironjaw": {
+  "id": "ironjaw",
+  "tall": 0.996,
+  "stands": 5.205,
+  "moves": {
+   "attack": {
+    "name": "Piston Fist",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "hammerdrill": {
+    "name": "Hammer Drill",
+    "anim": "heavy",
+    "at": [
+     18
+    ]
+   },
+   "overdrive": {
+    "name": "Overdrive",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "steamburst": {
+    "name": "Steam Burst",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "ashmaw": {
+  "id": "ashmaw",
+  "tall": 1.039,
+  "stands": 5.774,
+  "from": "jaw",
+  "moves": {
+   "attack": {
+    "name": "Bite",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "rend": {
+    "name": "Rend",
+    "anim": "heavy",
+    "at": [
+     14
+    ]
+   },
+   "wingbuffet": {
+    "name": "Wing Buffet",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   },
+   "infernobreath": {
+    "name": "Inferno Breath",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "footman": {
+  "id": "footman",
+  "tall": 0.869,
+  "stands": 4.621,
+  "moves": {
+   "attack": {
+    "name": "Pike Thrust",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "drivethemback": {
+    "name": "Drive Them Back",
+    "anim": "heavy",
+    "at": [
+     14
+    ]
+   },
+   "closeranks": {
+    "name": "Close Ranks",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   }
+  }
+ },
+ "poacher": {
+  "id": "poacher",
+  "tall": 0.89,
+  "stands": 4.634,
+  "moves": {
+   "attack": {
+    "name": "Poacher's Bolt",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "legsnare": {
+    "name": "Leg Snare",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "lungshot": {
+    "name": "Lung Shot",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   }
+  }
+ },
+ "duelist": {
+  "id": "duelist",
+  "tall": 0.89,
+  "stands": 4.864,
+  "moves": {
+   "attack": {
+    "name": "Point Work",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "flurryofform": {
+    "name": "Flurry of Form",
+    "anim": "flurry",
+    "at": [
+     14,
+     21,
+     28
+    ]
+   },
+   "scarringdraw": {
+    "name": "Scarring Draw",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   }
+  }
+ },
+ "marksman": {
+  "id": "marksman",
+  "tall": 0.912,
+  "stands": 4.735,
+  "moves": {
+   "attack": {
+    "name": "Long Gun",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "measuredvolley": {
+    "name": "Measured Volley",
+    "anim": "volley",
+    "at": [
+     16,
+     29
+    ]
+   },
+   "galleryshot": {
+    "name": "Gallery Shot",
+    "anim": "heavy",
+    "at": [
+     16
+    ]
+   }
+  }
+ },
+ "chaplain": {
+  "id": "chaplain",
+  "tall": 0.848,
+  "stands": 4.223,
+  "moves": {
+   "attack": {
+    "name": "Processional Staff",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "litanyofthehouse": {
+    "name": "Litany of the House",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "anathema": {
+    "name": "Anathema",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   }
+  }
+ },
+ "lordharrow": {
+  "id": "lordharrow",
+  "tall": 0.954,
+  "stands": 4.502,
+  "moves": {
+   "attack": {
+    "name": "Cane-Sword",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "youaredismissed": {
+    "name": "You Are Dismissed",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "thelordscontempt": {
+    "name": "The Lord's Contempt",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   },
+   "thelastwaltz": {
+    "name": "The Last Waltz",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "phantom": {
+  "id": "phantom",
+  "tall": 0.89,
+  "stands": 4.59,
+  "moves": {
+   "attack": {
+    "name": "Cold Grasp",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "haunt": {
+    "name": "Haunt",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "shriek": {
+    "name": "Shriek",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "gravehound": {
+  "id": "gravehound",
+  "tall": 0.742,
+  "stands": 2.441,
+  "from": "jaw",
+  "moves": {
+   "attack": {
+    "name": "Bite",
+    "anim": "attack",
+    "at": [
+     15
+    ]
+   },
+   "savagemaul": {
+    "name": "Savage Maul",
+    "anim": "heavy",
+    "at": [
+     20
+    ]
+   }
+  }
+ },
+ "crone": {
+  "id": "crone",
+  "tall": 0.827,
+  "stands": 4.338,
+  "moves": {
+   "attack": {
+    "name": "Hex Bolt",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "gravemending": {
+    "name": "Grave Mending",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "evileye": {
+    "name": "Evil Eye",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   }
+  }
+ },
+ "deadknight": {
+  "id": "deadknight",
+  "tall": 0.912,
+  "stands": 4.697,
+  "moves": {
+   "attack": {
+    "name": "Longsword",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "shieldbash": {
+    "name": "Shield Bash",
+    "anim": "heavy",
+    "at": [
+     18
+    ]
+   },
+   "dreadcleave": {
+    "name": "Dread Cleave",
+    "anim": "grand",
+    "at": [
+     18
+    ]
+   }
+  }
+ },
+ "gargoyle": {
+  "id": "gargoyle",
+  "tall": 0.89,
+  "stands": 2.879,
+  "from": "jaw",
+  "moves": {
+   "attack": {
+    "name": "Rake",
+    "anim": "attack",
+    "at": [
+     15
+    ]
+   },
+   "divebomb": {
+    "name": "Dive Bomb",
+    "anim": "heavy",
+    "at": [
+     20
+    ]
+   }
+  }
+ },
+ "necromancer": {
+  "id": "necromancer",
+  "tall": 0.933,
+  "stands": 4.71,
+  "moves": {
+   "attack": {
+    "name": "Bone Shard",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "wither": {
+    "name": "Wither",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "raiseskeleton": {
+    "name": "Raise Skeleton",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   }
+  }
+ },
+ "banshee": {
+  "id": "banshee",
+  "tall": 0.933,
+  "stands": 4.744,
+  "from": "jaw",
+  "moves": {
+   "attack": {
+    "name": "Wailing Touch",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "keening": {
+    "name": "Keening",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "deathwail": {
+    "name": "Death Wail",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "mournlady": {
+  "id": "mournlady",
+  "tall": 0.996,
+  "stands": 4.863,
+  "moves": {
+   "attack": {
+    "name": "Spectral Rake",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "mourningveil": {
+    "name": "Mourning Veil",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "callashade": {
+    "name": "Call a Shade",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "wailofthemanor": {
+    "name": "Wail of the Manor",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "direking": {
+  "id": "direking",
+  "tall": 0.996,
+  "stands": 4.67,
+  "moves": {
+   "attack": {
+    "name": "Soulblade",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "deathcoil": {
+    "name": "Death Coil",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "curseofdecay": {
+    "name": "Curse of Decay",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   },
+   "raisethefallen": {
+    "name": "Raise the Fallen",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "necroticnova": {
+    "name": "Necrotic Nova",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "covenmatron": {
+  "id": "covenmatron",
+  "tall": 0.975,
+  "stands": 4.656,
+  "moves": {
+   "attack": {
+    "name": "Thorn Lash",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "witchsbrand": {
+    "name": "Witch's Brand",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "covenmending": {
+    "name": "Coven Mending",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "brewofspite": {
+    "name": "Brew of Spite",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "cauldronburst": {
+    "name": "Cauldron Burst",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "brinewraith": {
+  "id": "brinewraith",
+  "tall": 0.912,
+  "stands": 4.431,
+  "moves": {
+   "attack": {
+    "name": "Brine Lash",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "undertow": {
+    "name": "Undertow",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "drowningdirge": {
+    "name": "Drowning Dirge",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "reeflurker": {
+  "id": "reeflurker",
+  "tall": 0.869,
+  "stands": 3.638,
+  "from": "hips",
+  "moves": {
+   "attack": {
+    "name": "Sting",
+    "anim": "attack",
+    "at": [
+     15
+    ]
+   },
+   "numbingveil": {
+    "name": "Numbing Veil",
+    "anim": "cast",
+    "at": [
+     18
+    ]
+   },
+   "bioluminesce": {
+    "name": "Bioluminesce",
+    "anim": "cast",
+    "at": [
+     18
+    ]
+   }
+  }
+ },
+ "coralgolem": {
+  "id": "coralgolem",
+  "tall": 0.933,
+  "stands": 4.635,
+  "moves": {
+   "attack": {
+    "name": "Reef Fist",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "barnaclerake": {
+    "name": "Barnacle Rake",
+    "anim": "heavy",
+    "at": [
+     14
+    ]
+   },
+   "crushingtide": {
+    "name": "Crushing Tide",
+    "anim": "grand",
+    "at": [
+     18
+    ]
+   }
+  }
+ },
+ "sawjaw": {
+  "id": "sawjaw",
+  "tall": 0.933,
+  "stands": 4.199,
+  "from": "jaw",
+  "moves": {
+   "attack": {
+    "name": "Rend",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "gnashingbite": {
+    "name": "Gnashing Bite",
+    "anim": "heavy",
+    "at": [
+     14
+    ]
+   }
+  }
+ },
+ "tidemother": {
+  "id": "tidemother",
+  "tall": 1.018,
+  "stands": 5.214,
+  "moves": {
+   "attack": {
+    "name": "Trident Sweep",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "riptide": {
+    "name": "Riptide",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "callthedrowned": {
+    "name": "Call the Drowned",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "tidalsurge": {
+    "name": "Tidal Surge",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "gnashboar": {
+  "id": "gnashboar",
+  "tall": 0.763,
+  "stands": 2.114,
+  "from": "jaw",
+  "moves": {
+   "attack": {
+    "name": "Gore",
+    "anim": "attack",
+    "at": [
+     15
+    ]
+   },
+   "tuskcharge": {
+    "name": "Tusk Charge",
+    "anim": "heavy",
+    "at": [
+     20
+    ]
+   }
+  }
+ },
+ "moonhound": {
+  "id": "moonhound",
+  "tall": 0.827,
+  "stands": 2.677,
+  "from": "jaw",
+  "moves": {
+   "attack": {
+    "name": "Snap",
+    "anim": "attack",
+    "at": [
+     15
+    ]
+   },
+   "hamstring": {
+    "name": "Hamstring",
+    "anim": "heavy",
+    "at": [
+     20
+    ]
+   }
+  }
+ },
+ "thornback": {
+  "id": "thornback",
+  "tall": 0.7,
+  "stands": 2.934,
+  "from": "chest",
+  "moves": {
+   "attack": {
+    "name": "Ram",
+    "anim": "attack",
+    "at": [
+     15
+    ]
+   },
+   "quillburst": {
+    "name": "Quill Burst",
+    "anim": "grand",
+    "at": [
+     22
+    ]
+   }
+  }
+ },
+ "warrenhexer": {
+  "id": "warrenhexer",
+  "tall": 0.827,
+  "stands": 4.168,
+  "moves": {
+   "attack": {
+    "name": "Bone Rattle",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "rotwardmud": {
+    "name": "Rot-Ward Mud",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "evileye": {
+    "name": "Evil Eye",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
+ },
+ "gorehide": {
+  "id": "gorehide",
+  "tall": 0.954,
+  "stands": 5.081,
+  "moves": {
+   "attack": {
+    "name": "Maul",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   },
+   "bonecrusher": {
+    "name": "Bone Crusher",
+    "anim": "heavy",
+    "at": [
+     18
+    ]
+   },
+   "bloodhowl": {
+    "name": "Blood Howl",
+    "anim": "howl",
+    "at": [
+     28
+    ]
+   },
+   "stampede": {
+    "name": "Stampede",
+    "anim": "grand",
+    "at": [
+     18
+    ]
+   }
+  }
+ },
+ "splithound": {
+  "id": "splithound",
+  "tall": 0.763,
+  "stands": 2.456,
+  "from": "jaw",
+  "moves": {
+   "attack": {
+    "name": "Bite",
+    "anim": "attack",
+    "at": [
+     15
+    ]
+   }
+  }
+ },
+ "anchor": {
+  "id": "anchor",
+  "tall": 0.975,
+  "stands": 4.27,
+  "from": "hips",
+  "turn": 0.4,
+  "moves": {
+   "attack": {
+    "name": "Attack",
+    "anim": "attack",
+    "at": [
+     12
+    ]
+   }
+  }
+ },
+ "jellyfish": {
+  "id": "jellyfish",
+  "tall": 0.848,
+  "stands": 3.633,
+  "from": "hips",
+  "moves": {
+   "attack": {
+    "name": "Attack",
+    "anim": "attack",
+    "at": [
+     15
+    ]
+   }
+  }
+ },
+ "zombie": {
+  "id": "zombie",
+  "tall": 0.89,
+  "stands": 4.322,
+  "moves": {
+   "attack": {
+    "name": "Clawing Grasp",
+    "anim": "attack",
+    "at": [
+     14
+    ]
+   }
+  }
+ },
+ "tot_mana": {
+  "id": "tot_mana",
+  "tall": 0.975,
+  "stands": 3.077,
+  "from": "chest",
+  "turn": 0.4,
+  "moves": {
+   "attack": {
+    "name": "Attack",
+    "anim": "attack",
+    "at": [
+     12
+    ]
+   }
+  }
+ },
+ "tot_haste": {
+  "id": "tot_haste",
+  "tall": 0.975,
+  "stands": 3.55,
+  "from": "chest",
+  "turn": 0.4,
+  "moves": {
+   "attack": {
+    "name": "Attack",
+    "anim": "attack",
+    "at": [
+     12
+    ]
+   }
+  }
+ },
+ "tot_ward": {
+  "id": "tot_ward",
+  "tall": 0.975,
+  "stands": 3.486,
+  "from": "chest",
+  "turn": 0.4,
+  "moves": {
+   "attack": {
+    "name": "Attack",
+    "anim": "attack",
+    "at": [
+     12
+    ]
+   }
+  }
+ },
+ "tot_shock": {
+  "id": "tot_shock",
+  "tall": 0.975,
+  "stands": 3.788,
+  "from": "chest",
+  "turn": 0.4,
+  "moves": {
+   "attack": {
+    "name": "Attack",
+    "anim": "attack",
+    "at": [
+     12
+    ]
+   }
+  }
+ },
+ "tot_taunt": {
+  "id": "tot_taunt",
+  "tall": 0.975,
+  "stands": 2.841,
+  "from": "chest",
+  "turn": 0.4,
+  "moves": {
+   "attack": {
+    "name": "Attack",
+    "anim": "attack",
+    "at": [
+     12
+    ]
+   }
+  }
+ },
+ "gravecross": {
+  "id": "gravecross",
+  "tall": 1.018,
+  "stands": 4.17,
+  "from": "hips",
+  "turn": 0.4,
+  "moves": {
+   "attack": {
+    "name": "Attack",
+    "anim": "attack",
+    "at": [
+     12
+    ]
+   }
+  }
+ },
+ "shade": {
+  "id": "shade",
+  "tall": 0.912,
+  "stands": 4.591,
+  "moves": {
+   "attack": {
+    "name": "Rake",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "chillinggrip": {
+    "name": "Chilling Grip",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   }
+  }
+ }
+}

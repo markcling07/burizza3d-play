@@ -1,0 +1,3598 @@
+{
+ "factions": {
+  "mech": "Ironclad Union",
+  "orc": "Bloodtusk Horde",
+  "human": "Kingdom of Aldmere",
+  "stone": "Stoneleaf Accord",
+  "tide": "The Tideborn",
+  "crimson": "The Crimson Court",
+  "undead": "The Pale Host",
+  "stray": "The Stray Banner",
+  "summons": "Summoned creatures"
+ },
+ "champions": [
+  {
+   "id": "bulwark",
+   "name": "Bulwark-7",
+   "full": "Bulwark-7",
+   "bio": "Hulking frontline war machine.",
+   "faction": "mech",
+   "role": "melee",
+   "stands": 6.052,
+   "hp": 348,
+   "color": "#f0a73a",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      12
+     ],
+     "power": 1
+    },
+    "pistonpunch": {
+     "name": "Piston Punch",
+     "anim": "pistonpunch",
+     "at": [
+      17
+     ],
+     "power": 1.3
+    },
+    "hydraulicslam": {
+     "name": "Hydraulic Slam",
+     "anim": "hydraulicslam",
+     "at": [
+      26
+     ],
+     "power": 0.7,
+     "quake": true
+    },
+    "steamvent": {
+     "name": "Steam Vent",
+     "anim": "steamvent",
+     "at": [
+      22
+     ],
+     "power": 0.4
+    },
+    "piledriver": {
+     "name": "Piledriver",
+     "anim": "piledriver",
+     "at": [
+      16
+     ],
+     "power": 1.8
+    },
+    "bunker": {
+     "name": "Bunker",
+     "anim": "bunker",
+     "at": [
+      12
+     ],
+     "self": "ward"
+    },
+    "towchain": {
+     "name": "Tow Chain",
+     "anim": "towchain",
+     "at": [
+      9
+     ],
+     "power": 0.9,
+     "shot": "orb"
+    },
+    "bulkhead": {
+     "name": "Bulkhead",
+     "anim": "bulkhead",
+     "at": [
+      18
+     ],
+     "self": "ward"
+    }
+   }
+  },
+  {
+   "id": "sawtooth",
+   "name": "Sawtooth",
+   "full": "Sawtooth",
+   "bio": "Scrapper with buzzsaw arms.",
+   "faction": "mech",
+   "role": "melee",
+   "stands": 4.821,
+   "hp": 276,
+   "color": "#ffd166",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      15
+     ],
+     "power": 1
+    },
+    "ripsaw": {
+     "name": "Rip Saw",
+     "anim": "ripsaw",
+     "at": [
+      13,
+      23
+     ],
+     "power": 0.7
+    },
+    "grinder": {
+     "name": "Grinder",
+     "anim": "grinder",
+     "at": [
+      3,
+      6,
+      9
+     ],
+     "power": 0.55
+    },
+    "shrapnel": {
+     "name": "Shrapnel Spin",
+     "anim": "shrapnel",
+     "at": [
+      18,
+      22
+     ],
+     "power": 0.45
+    },
+    "limbshear": {
+     "name": "Limb Shear",
+     "anim": "limbshear",
+     "at": [
+      16
+     ],
+     "power": 1.5
+    },
+    "revup": {
+     "name": "Rev Up",
+     "anim": "revup",
+     "at": [
+      20
+     ],
+     "self": "fury"
+    },
+    "toothbreaker": {
+     "name": "Tooth Breaker",
+     "anim": "toothbreaker",
+     "at": [
+      13
+     ],
+     "power": 1.2
+    },
+    "undercut": {
+     "name": "Undercut",
+     "anim": "undercut",
+     "at": [
+      12
+     ],
+     "power": 0.45
+    }
+   }
+  },
+  {
+   "id": "arclight",
+   "name": "Arclight",
+   "full": "Arclight",
+   "bio": "Tesla-coil sniper unit.",
+   "faction": "mech",
+   "role": "ranged",
+   "stands": 5.773,
+   "hp": 290,
+   "color": "#7fe3ff",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      12
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "arcbolt": {
+     "name": "Arc Bolt",
+     "anim": "arcbolt",
+     "at": [
+      20
+     ],
+     "power": 1.3,
+     "shot": "orb"
+    },
+    "chainsurge": {
+     "name": "Chain Surge",
+     "anim": "chainsurge",
+     "at": [
+      24
+     ],
+     "power": 0.75,
+     "shot": "orb"
+    },
+    "discharge": {
+     "name": "Discharge",
+     "anim": "discharge",
+     "at": [
+      10
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "overload": {
+     "name": "Overload Coil",
+     "anim": "overload",
+     "at": [
+      32
+     ],
+     "power": 1.7,
+     "shot": "orb"
+    },
+    "staticfield": {
+     "name": "Static Field",
+     "anim": "staticfield",
+     "at": [
+      14
+     ],
+     "power": 0.55,
+     "shot": "orb"
+    },
+    "jumpstart": {
+     "name": "Jump Start",
+     "anim": "jumpstart",
+     "at": [
+      13
+     ],
+     "self": "fury"
+    },
+    "condenser": {
+     "name": "Condenser Burst",
+     "anim": "condenser",
+     "at": [
+      14
+     ],
+     "power": 0.8,
+     "shot": "orb"
+    },
+    "brownout": {
+     "name": "Brownout",
+     "anim": "brownout",
+     "at": [
+      19
+     ],
+     "power": 0.6,
+     "shot": "orb"
+    }
+   }
+  },
+  {
+   "id": "howitzer",
+   "name": "Howitzer",
+   "full": "Howitzer",
+   "bio": "Walking artillery platform.",
+   "faction": "mech",
+   "role": "ranged",
+   "stands": 4.759,
+   "hp": 319,
+   "color": "#ff7a45",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      13
+     ],
+     "power": 1,
+     "shot": "lob"
+    },
+    "flakburst": {
+     "name": "Flak Burst",
+     "anim": "flakburst",
+     "at": [
+      15
+     ],
+     "power": 0.6,
+     "shot": "lob"
+    },
+    "siegeshell": {
+     "name": "Siege Shell",
+     "anim": "siegeshell",
+     "at": [
+      31
+     ],
+     "power": 2.3,
+     "shot": "lob"
+    },
+    "apround": {
+     "name": "AP Round",
+     "anim": "apround",
+     "at": [
+      9
+     ],
+     "power": 1.5,
+     "shot": "lob"
+    },
+    "mortarwalk": {
+     "name": "Mortar Walk",
+     "anim": "mortarwalk",
+     "at": [
+      12,
+      21
+     ],
+     "power": 0.45,
+     "shot": "lob"
+    },
+    "shellshock": {
+     "name": "Shell Shock",
+     "anim": "shellshock",
+     "at": [
+      13
+     ],
+     "power": 1.1,
+     "shot": "lob"
+    },
+    "incendiary": {
+     "name": "Incendiary Shell",
+     "anim": "incendiary",
+     "at": [
+      15
+     ],
+     "power": 0.65,
+     "shot": "lob"
+    },
+    "barrage": {
+     "name": "Creeping Barrage",
+     "anim": "barrage",
+     "at": [
+      32
+     ],
+     "power": 0.5,
+     "shot": "lob"
+    }
+   }
+  },
+  {
+   "id": "patchwork",
+   "name": "Patchwork",
+   "full": "Patchwork",
+   "bio": "Repair drone with welding arms.",
+   "faction": "mech",
+   "role": "support",
+   "stands": 4.497,
+   "hp": 290,
+   "color": "#8be28b",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      13
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "fieldweld": {
+     "name": "Field Weld",
+     "anim": "fieldweld",
+     "at": [
+      20
+     ],
+     "self": "heal"
+    },
+    "scrapbot": {
+     "name": "Assemble Scrapbot",
+     "anim": "scrapbot",
+     "at": [
+      21
+     ],
+     "self": "summon"
+    },
+    "overclock": {
+     "name": "Overclock",
+     "anim": "overclock",
+     "at": [
+      20
+     ],
+     "self": "fury"
+    },
+    "juryrig": {
+     "name": "Jury Rig",
+     "anim": "juryrig",
+     "at": [
+      24
+     ],
+     "self": "heal"
+    },
+    "coolant": {
+     "name": "Coolant Flush",
+     "anim": "coolant",
+     "at": [
+      21
+     ],
+     "self": "fury"
+    },
+    "bolton": {
+     "name": "Bolt-On",
+     "anim": "bolton",
+     "at": [
+      14
+     ],
+     "self": "fury"
+    },
+    "platepatch": {
+     "name": "Plate Patch",
+     "anim": "platepatch",
+     "at": [
+      21
+     ],
+     "self": "ward"
+    },
+    "throwawrench": {
+     "name": "Throw a Wrench",
+     "anim": "throwawrench",
+     "at": [
+      15
+     ],
+     "shot": "orb",
+     "hex": true
+    }
+   }
+  },
+  {
+   "id": "krug",
+   "name": "Krug",
+   "full": "Krug Skullsplitter",
+   "bio": "Two-axe berserker.",
+   "faction": "orc",
+   "role": "melee",
+   "stands": 5.092,
+   "hp": 290,
+   "color": "#9aa3b5",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      10
+     ],
+     "power": 1
+    },
+    "cleave": {
+     "name": "Cleave",
+     "anim": "cleave",
+     "at": [
+      17
+     ],
+     "power": 0.65
+    },
+    "bloodfrenzy": {
+     "name": "Blood Frenzy",
+     "anim": "bloodfrenzy",
+     "at": [
+      39
+     ],
+     "power": 0.38
+    },
+    "recklessswing": {
+     "name": "Reckless Swing",
+     "anim": "recklessswing",
+     "at": [
+      19
+     ],
+     "power": 1.7
+    },
+    "twinaxes": {
+     "name": "Twin Axes",
+     "anim": "twinaxes",
+     "at": [
+      10,
+      18
+     ],
+     "power": 0.85
+    },
+    "warchiefsfury": {
+     "name": "Warchief's Fury",
+     "anim": "warchiefsfury",
+     "at": [
+      14
+     ],
+     "self": "fury"
+    },
+    "headtaker": {
+     "name": "Headtaker",
+     "anim": "headtaker",
+     "at": [
+      19
+     ],
+     "power": 2
+    },
+    "redcharge": {
+     "name": "Red Charge",
+     "anim": "redcharge",
+     "at": [
+      21
+     ],
+     "power": 1.2
+    }
+   }
+  },
+  {
+   "id": "mogra",
+   "name": "Mogra",
+   "full": "Mogra Ironhide",
+   "bio": "Shield-and-mace bruiser.",
+   "faction": "orc",
+   "role": "melee",
+   "stands": 5.12,
+   "hp": 334,
+   "color": "#b07d3e",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      21
+     ],
+     "power": 1
+    },
+    "skullrattler": {
+     "name": "Skull Rattler",
+     "anim": "skullrattler",
+     "at": [
+      13
+     ],
+     "power": 1.2
+    },
+    "ironhide": {
+     "name": "Iron Hide",
+     "anim": "ironhide",
+     "at": [
+      17
+     ],
+     "self": "ward"
+    },
+    "groundpound": {
+     "name": "Ground Pound",
+     "anim": "groundpound",
+     "at": [
+      29
+     ],
+     "power": 0.55,
+     "quake": true
+    },
+    "bonebreaker": {
+     "name": "Bonebreaker",
+     "anim": "bonebreaker",
+     "at": [
+      26
+     ],
+     "power": 1.4
+    },
+    "holdtheline": {
+     "name": "Hold the Line",
+     "anim": "holdtheline",
+     "at": [
+      12
+     ],
+     "self": "ward"
+    },
+    "shieldcrush": {
+     "name": "Shield Crush",
+     "anim": "shieldcrush",
+     "at": [
+      21
+     ],
+     "power": 1
+    },
+    "goreandpin": {
+     "name": "Gore and Pin",
+     "anim": "goreandpin",
+     "at": [
+      15
+     ],
+     "power": 1.3
+    }
+   }
+  },
+  {
+   "id": "vashka",
+   "name": "Vashka",
+   "full": "Vashka Spearthrower",
+   "bio": "Javelin hunter of the steppe.",
+   "faction": "orc",
+   "role": "ranged",
+   "stands": 4.796,
+   "hp": 290,
+   "color": "#c9b28a",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      14
+     ],
+     "power": 1,
+     "shot": "own"
+    },
+    "callthewarboar": {
+     "name": "Call the War Boar",
+     "anim": "callthewarboar",
+     "at": [
+      28
+     ],
+     "self": "summon"
+    },
+    "gutpiercer": {
+     "name": "Gutpiercer",
+     "anim": "gutpiercer",
+     "at": [
+      23
+     ],
+     "power": 1.6,
+     "shot": "own"
+    },
+    "huntersmark": {
+     "name": "Hunter's Mark",
+     "anim": "huntersmark",
+     "at": [
+      26
+     ],
+     "power": 0.6,
+     "shot": "own"
+    },
+    "pinningthrow": {
+     "name": "Pinning Throw",
+     "anim": "pinningthrow",
+     "at": [
+      14
+     ],
+     "power": 1.3,
+     "shot": "own"
+    },
+    "volleyofspears": {
+     "name": "Volley of Spears",
+     "anim": "volleyofspears",
+     "at": [
+      40
+     ],
+     "power": 0.55,
+     "shot": "own"
+    },
+    "culltheweak": {
+     "name": "Cull the Weak",
+     "anim": "culltheweak",
+     "at": [
+      18
+     ],
+     "power": 1.5,
+     "shot": "own"
+    },
+    "hobblingcast": {
+     "name": "Hobbling Cast",
+     "anim": "hobblingcast",
+     "at": [
+      14
+     ],
+     "power": 0.6,
+     "shot": "own"
+    }
+   }
+  },
+  {
+   "id": "drekka",
+   "name": "Drekka",
+   "full": "Drekka Firegut",
+   "bio": "Bomb and firepot thrower.",
+   "faction": "orc",
+   "role": "ranged",
+   "stands": 5.015,
+   "hp": 290,
+   "color": "#e8a548",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      13
+     ],
+     "power": 1,
+     "shot": "own"
+    },
+    "firepot": {
+     "name": "Firepot",
+     "anim": "firepot",
+     "at": [
+      21
+     ],
+     "power": 1,
+     "shot": "own"
+    },
+    "powderkeg": {
+     "name": "Powder Keg",
+     "anim": "powderkeg",
+     "at": [
+      14
+     ],
+     "power": 0.75,
+     "shot": "own"
+    },
+    "napalmjar": {
+     "name": "Napalm Jar",
+     "anim": "napalmjar",
+     "at": [
+      13
+     ],
+     "power": 0.9,
+     "shot": "own"
+    },
+    "cinderspray": {
+     "name": "Cinder Spray",
+     "anim": "cinderspray",
+     "at": [
+      13
+     ],
+     "power": 0.5,
+     "shot": "own"
+    },
+    "stickytar": {
+     "name": "Sticky Tar",
+     "anim": "stickytar",
+     "at": [
+      14
+     ],
+     "power": 0.8,
+     "shot": "own"
+    },
+    "molotov": {
+     "name": "Molotov",
+     "anim": "molotov",
+     "at": [
+      13
+     ],
+     "power": 0.75,
+     "shot": "own"
+    },
+    "shrapnelbomb": {
+     "name": "Shrapnel Bomb",
+     "anim": "shrapnelbomb",
+     "at": [
+      13
+     ],
+     "power": 0.95,
+     "shot": "own"
+    },
+    "blastcap": {
+     "name": "Blastcap",
+     "anim": "blastcap",
+     "at": [
+      18
+     ],
+     "power": 1.7,
+     "shot": "own"
+    }
+   }
+  },
+  {
+   "id": "hesk",
+   "name": "Hesk",
+   "full": "Old Mother Hesk",
+   "bio": "Shaman who keeps the war drums.",
+   "faction": "orc",
+   "role": "support",
+   "stands": 4.012,
+   "hp": 305,
+   "color": "#d8c8a8",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      15
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "spiritward": {
+     "name": "Spirit Ward",
+     "anim": "spiritward",
+     "at": [
+      16
+     ],
+     "self": "ward"
+    },
+    "drumsofthehorde": {
+     "name": "Drums of the Horde",
+     "anim": "drumsofthehorde",
+     "at": [
+      42
+     ],
+     "self": "fury"
+    },
+    "bonecharm": {
+     "name": "Bone Charm",
+     "anim": "bonecharm",
+     "at": [
+      25
+     ],
+     "self": "fury"
+    },
+    "ancestorsbalm": {
+     "name": "Ancestor's Balm",
+     "anim": "ancestorsbalm",
+     "at": [
+      35
+     ],
+     "self": "heal"
+    },
+    "totemofstone": {
+     "name": "Totem of Stone",
+     "anim": "totemofstone",
+     "at": [
+      21
+     ],
+     "self": "ward"
+    },
+    "quickstepdrums": {
+     "name": "Quickstep Drums",
+     "anim": "quickstepdrums",
+     "at": [
+      43
+     ],
+     "self": "fury"
+    },
+    "ancestorsrebuke": {
+     "name": "Ancestors' Rebuke",
+     "anim": "ancestorsrebuke",
+     "at": [
+      21
+     ],
+     "power": 0.7,
+     "shot": "orb"
+    },
+    "bindthebreath": {
+     "name": "Bind the Breath",
+     "anim": "bindthebreath",
+     "at": [
+      20
+     ],
+     "power": 0.8,
+     "shot": "orb"
+    }
+   }
+  },
+  {
+   "id": "wren",
+   "name": "Wren",
+   "full": "Wren",
+   "bio": "Spellblade of the Aldmere guard.",
+   "faction": "human",
+   "role": "melee",
+   "stands": 5.769,
+   "hp": 290,
+   "color": "#e8a548",
+   "parryAt": 9,
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      9
+     ],
+     "power": 1
+    },
+    "powerslash": {
+     "name": "Power Slash",
+     "anim": "powerslash",
+     "at": [
+      17
+     ],
+     "power": 1.6
+    },
+    "thunderclap": {
+     "name": "Thunderclap",
+     "anim": "thunderclap",
+     "at": [
+      30
+     ],
+     "power": 1.3,
+     "bolt": true
+    },
+    "arcaneedge": {
+     "name": "Arcane Edge",
+     "anim": "arcaneedge",
+     "at": [
+      9
+     ],
+     "power": 1
+    },
+    "mageslayer": {
+     "name": "Mageslayer",
+     "anim": "mageslayer",
+     "at": [
+      13
+     ],
+     "power": 1.1
+    },
+    "runedthrust": {
+     "name": "Runed Thrust",
+     "anim": "runedthrust",
+     "at": [
+      14
+     ],
+     "power": 1.4
+    },
+    "spellbreak": {
+     "name": "Spellbreak Arc",
+     "anim": "spellbreak",
+     "at": [
+      14
+     ],
+     "power": 0.7
+    },
+    "nulledge": {
+     "name": "Null Edge",
+     "anim": "nulledge",
+     "at": [
+      8,
+      17
+     ],
+     "power": 0.7
+    }
+   }
+  },
+  {
+   "id": "garrick",
+   "name": "Garrick",
+   "full": "Sir Garrick Vane",
+   "bio": "Heavily armored paladin.",
+   "faction": "human",
+   "role": "melee",
+   "stands": 6.347,
+   "hp": 319,
+   "color": "#d9b44a",
+   "parryAt": 10,
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      23
+     ],
+     "power": 1
+    },
+    "smite": {
+     "name": "Smite",
+     "anim": "smite",
+     "at": [
+      23
+     ],
+     "power": 1.3
+    },
+    "oathguard": {
+     "name": "Oathguard",
+     "anim": "oathguard",
+     "at": [
+      22
+     ],
+     "self": "ward"
+    },
+    "consecrate": {
+     "name": "Consecrate",
+     "anim": "consecrate",
+     "at": [
+      31
+     ],
+     "power": 0.45,
+     "quake": true
+    },
+    "judgement": {
+     "name": "Hammer of Judgement",
+     "anim": "judgement",
+     "at": [
+      24
+     ],
+     "power": 1.5
+    },
+    "lionheart": {
+     "name": "Lionheart",
+     "anim": "lionheart",
+     "at": [
+      28
+     ],
+     "self": "ward"
+    },
+    "shieldbearer": {
+     "name": "Shieldbearer",
+     "anim": "shieldbearer",
+     "at": [
+      18
+     ],
+     "self": "fury"
+    },
+    "castigate": {
+     "name": "Castigate",
+     "anim": "castigate",
+     "at": [
+      16
+     ],
+     "power": 1.6
+    },
+    "charge": {
+     "name": "Shield Charge",
+     "anim": "charge",
+     "at": [
+      14
+     ],
+     "power": 1.1
+    }
+   }
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "full": "Mara Holt",
+   "bio": "Musketeer with a steady hand.",
+   "faction": "human",
+   "role": "ranged",
+   "stands": 5.39,
+   "hp": 290,
+   "color": "#c6a15b",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      14
+     ],
+     "power": 1,
+     "shot": "dart"
+    },
+    "aimedshot": {
+     "name": "Aimed Shot",
+     "anim": "aimedshot",
+     "at": [
+      31
+     ],
+     "power": 1.4,
+     "shot": "dart"
+    },
+    "powderfire": {
+     "name": "Powder Shot",
+     "anim": "powderfire",
+     "at": [
+      2
+     ],
+     "power": 2.2,
+     "shot": "dart"
+    },
+    "ricochet": {
+     "name": "Ricochet",
+     "anim": "ricochet",
+     "at": [
+      11
+     ],
+     "power": 0.9,
+     "shot": "dart"
+    },
+    "pistolwhip": {
+     "name": "Pistol Whip",
+     "anim": "pistolwhip",
+     "at": [
+      12
+     ],
+     "power": 1
+    },
+    "volley": {
+     "name": "Volley Fire",
+     "anim": "volley",
+     "at": [
+      23
+     ],
+     "power": 0.55,
+     "shot": "dart"
+    },
+    "punchthrough": {
+     "name": "Punch-Through",
+     "anim": "punchthrough",
+     "at": [
+      17
+     ],
+     "power": 1.4,
+     "shot": "dart"
+    },
+    "calledshot": {
+     "name": "Called Shot",
+     "anim": "calledshot",
+     "at": [
+      31
+     ],
+     "power": 1.2,
+     "shot": "dart"
+    }
+   }
+  },
+  {
+   "id": "aldous",
+   "name": "Aldous",
+   "full": "Aldous Emberfall",
+   "bio": "Pyromancer of the royal college.",
+   "faction": "human",
+   "role": "ranged",
+   "stands": 6.21,
+   "hp": 276,
+   "color": "#e8a548",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      15
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "fireball": {
+     "name": "Fireball",
+     "anim": "fireball",
+     "at": [
+      15
+     ],
+     "power": 1.2,
+     "shot": "orb"
+    },
+    "inferno": {
+     "name": "Inferno",
+     "anim": "inferno",
+     "at": [
+      27
+     ],
+     "power": 0.6,
+     "shot": "orb"
+    },
+    "ignite": {
+     "name": "Ignite",
+     "anim": "ignite",
+     "at": [
+      12
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "flamelance": {
+     "name": "Flame Lance",
+     "anim": "flamelance",
+     "at": [
+      16
+     ],
+     "power": 1.5,
+     "shot": "orb"
+    },
+    "mantle": {
+     "name": "Mantle of Flame",
+     "anim": "mantle",
+     "at": [
+      16
+     ],
+     "self": "ward"
+    },
+    "backdraft": {
+     "name": "Backdraft",
+     "anim": "backdraft",
+     "at": [
+      19
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "drawember": {
+     "name": "Draw the Ember",
+     "anim": "drawember",
+     "at": [
+      22
+     ],
+     "power": 0.9,
+     "shot": "orb"
+    }
+   }
+  },
+  {
+   "id": "liesl",
+   "name": "Liesl",
+   "full": "Sister Liesl",
+   "bio": "Cleric of the dawn chapel.",
+   "faction": "human",
+   "role": "support",
+   "stands": 4.529,
+   "hp": 290,
+   "color": "#d9b44a",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      14
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "sacredlight": {
+     "name": "Sacred Light",
+     "anim": "sacredlight",
+     "at": [
+      20
+     ],
+     "self": "heal"
+    },
+    "prayer": {
+     "name": "Prayer of Dawn",
+     "anim": "prayer",
+     "at": [
+      22
+     ],
+     "self": "heal"
+    },
+    "guardian": {
+     "name": "Guardian Angel",
+     "anim": "guardian",
+     "at": [
+      22
+     ],
+     "self": "ward"
+    },
+    "benediction": {
+     "name": "Benediction",
+     "anim": "benediction",
+     "at": [
+      18
+     ],
+     "self": "ward"
+    },
+    "censure": {
+     "name": "Censure",
+     "anim": "censure",
+     "at": [
+      14
+     ],
+     "power": 0.7,
+     "shot": "orb"
+    },
+    "firstlight": {
+     "name": "First Light",
+     "anim": "firstlight",
+     "at": [
+      17
+     ],
+     "self": "fury"
+    },
+    "dawnbreak": {
+     "name": "Dawnbreak",
+     "anim": "dawnbreak",
+     "at": [
+      16
+     ],
+     "power": 0.6,
+     "shot": "orb"
+    },
+    "absolution": {
+     "name": "Absolution",
+     "anim": "absolution",
+     "at": [
+      24
+     ],
+     "self": "fury"
+    }
+   }
+  },
+  {
+   "id": "durgan",
+   "name": "Durgan",
+   "full": "Durgan Anvilbeard",
+   "bio": "Dwarf hammer warrior.",
+   "faction": "stone",
+   "role": "melee",
+   "stands": 3.561,
+   "hp": 305,
+   "color": "#9aa3b5",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      16
+     ],
+     "power": 1
+    },
+    "hammerfall": {
+     "name": "Hammerfall",
+     "anim": "hammerfall",
+     "at": [
+      25
+     ],
+     "power": 1.35
+    },
+    "mountainbreaker": {
+     "name": "Mountain Breaker",
+     "anim": "mountainbreaker",
+     "at": [
+      28
+     ],
+     "power": 1.5,
+     "quake": true
+    },
+    "anvilstrike": {
+     "name": "Anvil Strike",
+     "anim": "anvilstrike",
+     "at": [
+      11
+     ],
+     "power": 1.2
+    },
+    "forgestrike": {
+     "name": "Forge Strike",
+     "anim": "forgestrike",
+     "at": [
+      15,
+      25
+     ],
+     "power": 0.8
+    },
+    "quakehammer": {
+     "name": "Quake Hammer",
+     "anim": "quakehammer",
+     "at": [
+      21
+     ],
+     "power": 0.6,
+     "quake": true
+    },
+    "anvildrop": {
+     "name": "Anvil Drop",
+     "anim": "anvildrop",
+     "at": [
+      21
+     ],
+     "power": 1.75,
+     "quake": true
+    },
+    "holdthepass": {
+     "name": "Hold the Pass",
+     "anim": "holdthepass",
+     "at": [
+      16
+     ],
+     "power": 0.9
+    }
+   }
+  },
+  {
+   "id": "hilda",
+   "name": "Hilda",
+   "full": "Hilda Stonewall",
+   "bio": "Dwarf shieldmaiden.",
+   "faction": "stone",
+   "role": "melee",
+   "stands": 3.99,
+   "hp": 334,
+   "color": "#c9a25e",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      10
+     ],
+     "power": 1
+    },
+    "shieldbash": {
+     "name": "Shield Bash",
+     "anim": "shieldbash",
+     "at": [
+      11
+     ],
+     "power": 1
+    },
+    "standfirm": {
+     "name": "Stand Firm",
+     "anim": "standfirm",
+     "at": [
+      17
+     ],
+     "self": "ward"
+    },
+    "shieldwall": {
+     "name": "Shieldwall",
+     "anim": "shieldwall",
+     "at": [
+      22
+     ],
+     "self": "ward"
+    },
+    "bouldertoss": {
+     "name": "Boulder Toss",
+     "anim": "bouldertoss",
+     "at": [
+      18
+     ],
+     "power": 1.3,
+     "shot": "lob"
+    },
+    "bulwark": {
+     "name": "Bulwark of the Accord",
+     "anim": "bulwark",
+     "at": [
+      14
+     ],
+     "self": "ward"
+    },
+    "mountainside": {
+     "name": "Mountainside",
+     "anim": "mountainside",
+     "at": [
+      21
+     ],
+     "power": 1.5,
+     "quake": true
+    },
+    "setinstone": {
+     "name": "Set in Stone",
+     "anim": "setinstone",
+     "at": [
+      16
+     ],
+     "self": "fury"
+    }
+   }
+  },
+  {
+   "id": "aelira",
+   "name": "Aelira",
+   "full": "Aelira Swiftwind",
+   "bio": "Elf longbow archer.",
+   "faction": "stone",
+   "role": "ranged",
+   "stands": 4.81,
+   "hp": 290,
+   "color": "#d9c58a",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      17
+     ],
+     "power": 1,
+     "shot": "own"
+    },
+    "swiftarrows": {
+     "name": "Swift Arrows",
+     "anim": "swiftarrows",
+     "at": [
+      14,
+      40
+     ],
+     "power": 0.7,
+     "shot": "own"
+    },
+    "hawkeye": {
+     "name": "Hawkeye",
+     "anim": "hawkeye",
+     "at": [
+      36
+     ],
+     "power": 1.6,
+     "shot": "own"
+    },
+    "arrowrain": {
+     "name": "Arrow Rain",
+     "anim": "arrowrain",
+     "at": [
+      18
+     ],
+     "power": 0.5,
+     "shot": "own"
+    },
+    "piercingshot": {
+     "name": "Piercing Shot",
+     "anim": "piercingshot",
+     "at": [
+      26
+     ],
+     "power": 1.5,
+     "shot": "own"
+    },
+    "steadyaim": {
+     "name": "Steady Aim",
+     "anim": "steadyaim",
+     "at": [
+      39
+     ],
+     "self": "fury"
+    },
+    "threadneedle": {
+     "name": "Threadneedle",
+     "anim": "threadneedle",
+     "at": [
+      12,
+      36,
+      60
+     ],
+     "power": 0.55,
+     "shot": "own"
+    },
+    "looseandmove": {
+     "name": "Loose and Move",
+     "anim": "looseandmove",
+     "at": [
+      15
+     ],
+     "self": "fury"
+    }
+   }
+  },
+  {
+   "id": "faelan",
+   "name": "Faelan",
+   "full": "Faelan Thornshot",
+   "bio": "Elf who tips his crossbow bolts with venom.",
+   "faction": "stone",
+   "role": "ranged",
+   "stands": 4.79,
+   "hp": 290,
+   "color": "#9ac46b",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      17
+     ],
+     "power": 1,
+     "shot": "own"
+    },
+    "venombolt": {
+     "name": "Venom Bolt",
+     "anim": "venombolt",
+     "at": [
+      13
+     ],
+     "power": 1,
+     "shot": "own"
+    },
+    "thornvolley": {
+     "name": "Thornvolley",
+     "anim": "thornvolley",
+     "at": [
+      19
+     ],
+     "power": 0.6,
+     "shot": "own"
+    },
+    "envenom": {
+     "name": "Envenom",
+     "anim": "envenom",
+     "at": [
+      27
+     ],
+     "power": 1,
+     "shot": "own"
+    },
+    "cripplingbolt": {
+     "name": "Crippling Bolt",
+     "anim": "cripplingbolt",
+     "at": [
+      19
+     ],
+     "power": 1.1,
+     "shot": "own"
+    },
+    "toxicbarrage": {
+     "name": "Toxic Barrage",
+     "anim": "toxicbarrage",
+     "at": [
+      13,
+      35,
+      57
+     ],
+     "power": 0.5,
+     "shot": "own"
+    },
+    "blindingtoxin": {
+     "name": "Blinding Toxin",
+     "anim": "blindingtoxin",
+     "at": [
+      27
+     ],
+     "power": 0.9,
+     "shot": "own"
+    },
+    "marrowrot": {
+     "name": "Marrowrot",
+     "anim": "marrowrot",
+     "at": [
+      35
+     ],
+     "power": 1.5,
+     "shot": "own"
+    }
+   }
+  },
+  {
+   "id": "elowen",
+   "name": "Elowen",
+   "full": "Elowen Greenmantle",
+   "bio": "Elf druid of the deep wood.",
+   "faction": "stone",
+   "role": "support",
+   "stands": 5.053,
+   "hp": 290,
+   "color": "#e3d27a",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      14
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "regrowth": {
+     "name": "Regrowth",
+     "anim": "regrowth",
+     "at": [
+      16
+     ],
+     "self": "heal"
+    },
+    "bloomofspring": {
+     "name": "Bloom of Spring",
+     "anim": "bloomofspring",
+     "at": [
+      26
+     ],
+     "self": "heal"
+    },
+    "entangle": {
+     "name": "Entangle",
+     "anim": "entangle",
+     "at": [
+      17
+     ],
+     "power": 0.7,
+     "shot": "orb"
+    },
+    "barkskin": {
+     "name": "Barkskin",
+     "anim": "barkskin",
+     "at": [
+      12
+     ],
+     "self": "ward"
+    },
+    "thornlash": {
+     "name": "Thornlash",
+     "anim": "thornlash",
+     "at": [
+      15
+     ],
+     "power": 0.8,
+     "shot": "orb"
+    },
+    "windattheback": {
+     "name": "Wind at the Back",
+     "anim": "windattheback",
+     "at": [
+      20
+     ],
+     "self": "fury"
+    },
+    "graspingroots": {
+     "name": "Grasping Roots",
+     "anim": "graspingroots",
+     "at": [
+      17
+     ],
+     "power": 0.6,
+     "shot": "orb"
+    },
+    "oakenvigil": {
+     "name": "Oaken Vigil",
+     "anim": "oakenvigil",
+     "at": [
+      16
+     ],
+     "self": "fury"
+    }
+   }
+  },
+  {
+   "id": "tharos",
+   "name": "Tharos",
+   "full": "Tharos Razorfin",
+   "bio": "Shark-folk trident warrior.",
+   "faction": "tide",
+   "role": "melee",
+   "stands": 4.474,
+   "hp": 290,
+   "color": "#d9c58a",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      9
+     ],
+     "power": 1
+    },
+    "tridentlunge": {
+     "name": "Trident Lunge",
+     "anim": "tridentlunge",
+     "at": [
+      18
+     ],
+     "power": 1.2
+    },
+    "bloodinthewater": {
+     "name": "Blood in the Water",
+     "anim": "bloodinthewater",
+     "at": [
+      13
+     ],
+     "power": 1.5
+    },
+    "riptide": {
+     "name": "Riptide",
+     "anim": "riptide",
+     "at": [
+      14
+     ],
+     "power": 1.2
+    },
+    "feedingfrenzy": {
+     "name": "Feeding Frenzy",
+     "anim": "feedingfrenzy",
+     "at": [
+      8,
+      15,
+      22
+     ],
+     "power": 0.55
+    },
+    "undertow": {
+     "name": "Undertow",
+     "anim": "undertow",
+     "at": [
+      19
+     ],
+     "power": 0.6,
+     "quake": true
+    },
+    "anchorchain": {
+     "name": "Anchor Chain",
+     "anim": "anchorchain",
+     "at": [
+      27
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "chumthewater": {
+     "name": "Chum the Water",
+     "anim": "chumthewater",
+     "at": [
+      20
+     ],
+     "power": 0.7
+    },
+    "gutter": {
+     "name": "Gutter",
+     "anim": "gutter",
+     "at": [
+      13
+     ],
+     "power": 1.8
+    }
+   }
+  },
+  {
+   "id": "grubble",
+   "name": "Grubblefin",
+   "full": "Grubblefin",
+   "bio": "Gurgling brawler gone cold, plated in rime.",
+   "faction": "tide",
+   "role": "melee",
+   "stands": 4.168,
+   "hp": 348,
+   "color": "#9fe8ff",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      10
+     ],
+     "power": 1
+    },
+    "rimebite": {
+     "name": "Rimebite",
+     "anim": "rimebite",
+     "at": [
+      9,
+      14
+     ],
+     "power": 0.7
+    },
+    "glacialfrenzy": {
+     "name": "Glacial Frenzy",
+     "anim": "glacialfrenzy",
+     "at": [
+      9,
+      14,
+      19
+     ],
+     "power": 0.7
+    },
+    "slipperyscales": {
+     "name": "Slippery Scales",
+     "anim": "slipperyscales",
+     "at": [
+      10
+     ],
+     "self": "fury"
+    },
+    "barnaclebite": {
+     "name": "Barnacle Bite",
+     "anim": "barnaclebite",
+     "at": [
+      15
+     ],
+     "power": 1
+    },
+    "tailwhip": {
+     "name": "Tail Whip",
+     "anim": "tailwhip",
+     "at": [
+      16
+     ],
+     "power": 0.6
+    },
+    "chokingbite": {
+     "name": "Choking Bite",
+     "anim": "chokingbite",
+     "at": [
+      13
+     ],
+     "power": 0.9
+    },
+    "baitthehook": {
+     "name": "Bait the Hook",
+     "anim": "baitthehook",
+     "at": [
+      25
+     ],
+     "self": "fury"
+    },
+    "icebreaker": {
+     "name": "Icebreaker",
+     "anim": "icebreaker",
+     "at": [
+      9,
+      13,
+      17,
+      21
+     ],
+     "power": 0.45
+    }
+   }
+  },
+  {
+   "id": "seraphine",
+   "name": "Seraphine",
+   "full": "Seraphine Wavecaller",
+   "bio": "Siren whose song drowns sailors.",
+   "faction": "tide",
+   "role": "ranged",
+   "stands": 4.837,
+   "hp": 290,
+   "color": "#e9e4d8",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      16
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "sirenshush": {
+     "name": "Siren's Hush",
+     "anim": "sirenshush",
+     "at": [
+      22
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "luresong": {
+     "name": "Lure Song",
+     "anim": "luresong",
+     "at": [
+      24
+     ],
+     "power": 0.7,
+     "shot": "orb"
+    },
+    "dirgeofthedeep": {
+     "name": "Dirge of the Deep",
+     "anim": "dirgeofthedeep",
+     "at": [
+      24
+     ],
+     "power": 0.5,
+     "shot": "orb"
+    },
+    "drowningchorus": {
+     "name": "Drowning Chorus",
+     "anim": "drowningchorus",
+     "at": [
+      16
+     ],
+     "power": 0.6,
+     "shot": "orb"
+    },
+    "songofthedepths": {
+     "name": "Song of the Depths",
+     "anim": "songofthedepths",
+     "at": [
+      30
+     ],
+     "self": "ward"
+    },
+    "turncoatverse": {
+     "name": "Turncoat Verse",
+     "anim": "turncoatverse",
+     "at": [
+      18
+     ],
+     "shot": "orb",
+     "hex": true
+    },
+    "abyssalnote": {
+     "name": "Abyssal Note",
+     "anim": "abyssalnote",
+     "at": [
+      16
+     ],
+     "power": 1.7,
+     "shot": "orb"
+    },
+    "hollowthethroat": {
+     "name": "Hollow the Throat",
+     "anim": "hollowthethroat",
+     "at": [
+      21
+     ],
+     "power": 0.7,
+     "shot": "orb"
+    }
+   }
+  },
+  {
+   "id": "octavia",
+   "name": "Octavia",
+   "full": "Octavia Inkveil",
+   "bio": "Octopus-folk ink caster.",
+   "faction": "tide",
+   "role": "ranged",
+   "stands": 5.313,
+   "hp": 290,
+   "color": "#e3d27a",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      14
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "inkdouble": {
+     "name": "Ink Double",
+     "anim": "inkdouble",
+     "at": [
+      22
+     ],
+     "self": "summon"
+    },
+    "inkcloud": {
+     "name": "Ink Cloud",
+     "anim": "inkcloud",
+     "at": [
+      20
+     ],
+     "power": 0.5,
+     "shot": "orb"
+    },
+    "tentaclesnare": {
+     "name": "Tentacle Snare",
+     "anim": "tentaclesnare",
+     "at": [
+      13
+     ],
+     "power": 0.9,
+     "shot": "orb"
+    },
+    "inkwhip": {
+     "name": "Ink Whip",
+     "anim": "inkwhip",
+     "at": [
+      16
+     ],
+     "power": 1.2,
+     "shot": "orb"
+    },
+    "crushinggrip": {
+     "name": "Crushing Grip",
+     "anim": "crushinggrip",
+     "at": [
+      20
+     ],
+     "power": 1.6,
+     "shot": "orb"
+    },
+    "stingingveil": {
+     "name": "Stinging Veil",
+     "anim": "stingingveil",
+     "at": [
+      16
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "eightarms": {
+     "name": "Eight Arms",
+     "anim": "eightarms",
+     "at": [
+      9,
+      15,
+      21,
+      27
+     ],
+     "power": 0.5,
+     "shot": "orb"
+    },
+    "abyssalink": {
+     "name": "Abyssal Ink",
+     "anim": "abyssalink",
+     "at": [
+      20
+     ],
+     "power": 1.5,
+     "shot": "orb"
+    }
+   }
+  },
+  {
+   "id": "maren",
+   "name": "Maren",
+   "full": "Maren Pearlheart",
+   "bio": "Pearl priestess of the reef.",
+   "faction": "tide",
+   "role": "support",
+   "stands": 5.087,
+   "hp": 290,
+   "color": "#f2c6d8",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      14
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "healingtide": {
+     "name": "Healing Tide",
+     "anim": "healingtide",
+     "at": [
+      16
+     ],
+     "self": "heal"
+    },
+    "pearlbarrier": {
+     "name": "Pearl Barrier",
+     "anim": "pearlbarrier",
+     "at": [
+      26
+     ],
+     "self": "ward"
+    },
+    "tidepool": {
+     "name": "Tide Pool",
+     "anim": "tidepool",
+     "at": [
+      25
+     ],
+     "self": "fury"
+    },
+    "reefbloom": {
+     "name": "Reef Bloom",
+     "anim": "reefbloom",
+     "at": [
+      28
+     ],
+     "self": "heal"
+    },
+    "riptidecrash": {
+     "name": "Riptide Crash",
+     "anim": "riptidecrash",
+     "at": [
+      21
+     ],
+     "power": 0.7,
+     "shot": "orb"
+    },
+    "rimefall": {
+     "name": "Rimefall",
+     "anim": "rimefall",
+     "at": [
+      16
+     ],
+     "power": 0.6,
+     "shot": "orb"
+    },
+    "saltthereef": {
+     "name": "Salt the Reef",
+     "anim": "saltthereef",
+     "at": [
+      15
+     ],
+     "power": 0.7,
+     "shot": "orb"
+    },
+    "undertowgrasp": {
+     "name": "Undertow Grasp",
+     "anim": "undertowgrasp",
+     "at": [
+      28
+     ],
+     "power": 0.8,
+     "shot": "orb"
+    }
+   }
+  },
+  {
+   "id": "vesper",
+   "name": "Vesper",
+   "full": "Vesper Nightshade",
+   "bio": "Vampire lord and duelist.",
+   "faction": "crimson",
+   "role": "melee",
+   "stands": 4.783,
+   "hp": 290,
+   "color": "#c0303f",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      9
+     ],
+     "power": 1
+    },
+    "crimsonlunge": {
+     "name": "Crimson Lunge",
+     "anim": "crimsonlunge",
+     "at": [
+      9
+     ],
+     "power": 1.4
+    },
+    "execute": {
+     "name": "Execute",
+     "anim": "execute",
+     "at": [
+      43
+     ],
+     "power": 1
+    },
+    "exsanguinate": {
+     "name": "Exsanguinate",
+     "anim": "exsanguinate",
+     "at": [
+      9
+     ],
+     "power": 2
+    },
+    "nightwaltz": {
+     "name": "Night Waltz",
+     "anim": "nightwaltz",
+     "at": [
+      9,
+      19,
+      29
+     ],
+     "power": 0.5
+    },
+    "throattear": {
+     "name": "Throat Tear",
+     "anim": "throattear",
+     "at": [
+      10
+     ],
+     "power": 1.5
+    },
+    "mistform": {
+     "name": "Mist Form",
+     "anim": "mistform",
+     "at": [
+      14
+     ],
+     "self": "fury"
+    },
+    "scarletveil": {
+     "name": "Scarlet Veil",
+     "anim": "scarletveil",
+     "at": [
+      17
+     ],
+     "power": 0.7
+    },
+    "gazeofthecount": {
+     "name": "Gaze of the Count",
+     "anim": "gazeofthecount",
+     "at": [
+      14
+     ],
+     "power": 0.9
+    }
+   }
+  },
+  {
+   "id": "malgrath",
+   "name": "Malgrath",
+   "full": "Malgrath the Unbound",
+   "bio": "Demon brute freed from the pit.",
+   "faction": "crimson",
+   "role": "melee",
+   "stands": 4.918,
+   "hp": 334,
+   "color": "#e8a548",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      12
+     ],
+     "power": 1
+    },
+    "hellfireslam": {
+     "name": "Hellfire Slam",
+     "anim": "hellfireslam",
+     "at": [
+      19
+     ],
+     "power": 0.6,
+     "quake": true
+    },
+    "infernalwrath": {
+     "name": "Infernal Wrath",
+     "anim": "infernalwrath",
+     "at": [
+      23
+     ],
+     "power": 2.3
+    },
+    "demonicroar": {
+     "name": "Demonic Roar",
+     "anim": "demonicroar",
+     "at": [
+      22
+     ],
+     "self": "fury"
+    },
+    "pitchains": {
+     "name": "Pit Chains",
+     "anim": "pitchains",
+     "at": [
+      20
+     ],
+     "power": 1.3,
+     "shot": "orb"
+    },
+    "sulphurbreath": {
+     "name": "Sulphur Breath",
+     "anim": "sulphurbreath",
+     "at": [
+      21
+     ],
+     "power": 0.55,
+     "shot": "orb"
+    },
+    "bloodpact": {
+     "name": "Blood Pact",
+     "anim": "bloodpact",
+     "at": [
+      26
+     ],
+     "self": "fury"
+    },
+    "brand": {
+     "name": "Brand",
+     "anim": "brand",
+     "at": [
+      12
+     ],
+     "power": 1.4
+    },
+    "hellmouth": {
+     "name": "Hellmouth",
+     "anim": "hellmouth",
+     "at": [
+      21
+     ],
+     "power": 0.85,
+     "quake": true
+    }
+   }
+  },
+  {
+   "id": "seraxa",
+   "name": "Seraxa",
+   "full": "Seraxa Thornwing",
+   "bio": "Winged demon blade dancer — her feet never touch the ash.",
+   "faction": "crimson",
+   "role": "melee",
+   "stands": 5.11,
+   "hp": 261,
+   "color": "#e05a9a",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      15
+     ],
+     "power": 1
+    },
+    "kissofruin": {
+     "name": "Kiss of Ruin",
+     "anim": "kissofruin",
+     "at": [
+      22
+     ],
+     "power": 1.1
+    },
+    "danceofknives": {
+     "name": "Dance of Knives",
+     "anim": "danceofknives",
+     "at": [
+      8,
+      14,
+      20,
+      26,
+      32
+     ],
+     "power": 0.4
+    },
+    "shadowstep": {
+     "name": "Shadowstep",
+     "anim": "shadowstep",
+     "at": [
+      14
+     ],
+     "power": 1.1
+    },
+    "wingcarve": {
+     "name": "Wing Carve",
+     "anim": "wingcarve",
+     "at": [
+      5,
+      10,
+      15,
+      20
+     ],
+     "power": 0.45
+    },
+    "predatorsgrace": {
+     "name": "Predator's Grace",
+     "anim": "predatorsgrace",
+     "at": [
+      18
+     ],
+     "self": "fury"
+    },
+    "stoop": {
+     "name": "Stoop",
+     "anim": "stoop",
+     "at": [
+      27
+     ],
+     "power": 2
+    },
+    "razorgale": {
+     "name": "Razor Gale",
+     "anim": "razorgale",
+     "at": [
+      17,
+      25
+     ],
+     "power": 0.4,
+     "shot": "orb"
+    }
+   }
+  },
+  {
+   "id": "gorehound",
+   "name": "Gorehound",
+   "full": "Gorehound",
+   "bio": "Two-headed hellhound of the Court's kennels. Cut one down and it comes apart into two.",
+   "faction": "crimson",
+   "role": "melee",
+   "stands": 3.186,
+   "hp": 305,
+   "color": "#ff7a2f",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      11
+     ],
+     "power": 1
+    },
+    "rend": {
+     "name": "Rend",
+     "anim": "rend",
+     "at": [
+      11
+     ],
+     "power": 1.2
+    },
+    "hellhoundhowl": {
+     "name": "Hellhound Howl",
+     "anim": "hellhoundhowl",
+     "at": [
+      26
+     ],
+     "power": 0.5
+    },
+    "savagemaul": {
+     "name": "Savage Maul",
+     "anim": "savagemaul",
+     "at": [
+      17
+     ],
+     "power": 1.1
+    },
+    "hamstring": {
+     "name": "Hamstring",
+     "anim": "hamstring",
+     "at": [
+      12
+     ],
+     "power": 1
+    },
+    "ferallunge": {
+     "name": "Feral Lunge",
+     "anim": "ferallunge",
+     "at": [
+      15
+     ],
+     "power": 1.9
+    },
+    "comeapart": {
+     "name": "Come Apart",
+     "anim": "comeapart",
+     "at": [
+      26
+     ],
+     "self": "summon"
+    },
+    "throatlock": {
+     "name": "Throat Lock",
+     "anim": "throatlock",
+     "at": [
+      13
+     ],
+     "power": 1.4
+    },
+    "worrythewound": {
+     "name": "Worry the Wound",
+     "anim": "worrythewound",
+     "at": [
+      8,
+      19,
+      30
+     ],
+     "power": 0.55
+    }
+   }
+  },
+  {
+   "id": "morwenna",
+   "name": "Morwenna",
+   "full": "Morwenna Bloodweaver",
+   "bio": "Blood witch of the Court.",
+   "faction": "crimson",
+   "role": "support",
+   "stands": 4.688,
+   "hp": 290,
+   "color": "#d9b44a",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      14
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "blighthex": {
+     "name": "Blight Hex",
+     "anim": "blighthex",
+     "at": [
+      22
+     ],
+     "power": 0.6,
+     "shot": "orb"
+    },
+    "bloodcommunion": {
+     "name": "Blood Communion",
+     "anim": "bloodcommunion",
+     "at": [
+      16
+     ],
+     "self": "heal"
+    },
+    "bloodsiphon": {
+     "name": "Blood Siphon",
+     "anim": "bloodsiphon",
+     "at": [
+      20
+     ],
+     "power": 0.8,
+     "shot": "orb"
+    },
+    "crimsonmend": {
+     "name": "Crimson Mend",
+     "anim": "crimsonmend",
+     "at": [
+      24
+     ],
+     "self": "fury"
+    },
+    "wither": {
+     "name": "Wither",
+     "anim": "wither",
+     "at": [
+      14
+     ],
+     "power": 0.7,
+     "shot": "orb"
+    },
+    "bloodward": {
+     "name": "Blood Ward",
+     "anim": "bloodward",
+     "at": [
+      14
+     ],
+     "self": "ward"
+    },
+    "quickenedblood": {
+     "name": "Quickened Blood",
+     "anim": "quickenedblood",
+     "at": [
+      18
+     ],
+     "self": "fury"
+    },
+    "openthevein": {
+     "name": "Open the Vein",
+     "anim": "openthevein",
+     "at": [
+      14
+     ],
+     "power": 1.1,
+     "shot": "orb"
+    },
+    "bloodfog": {
+     "name": "Blood Fog",
+     "anim": "bloodfog",
+     "at": [
+      22
+     ],
+     "power": 0.6,
+     "shot": "orb"
+    }
+   }
+  },
+  {
+   "id": "mordrek",
+   "name": "Mordrek",
+   "full": "Mordrek the Interred",
+   "bio": "Dug himself out, and brought his own marker with him.",
+   "faction": "undead",
+   "role": "melee",
+   "stands": 4.564,
+   "hp": 305,
+   "color": "#47564a",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      25
+     ],
+     "power": 1
+    },
+    "gravecross": {
+     "name": "Grave Cross",
+     "anim": "gravecross",
+     "at": [
+      25
+     ],
+     "power": 1.3
+    },
+    "lastrites": {
+     "name": "Last Rites",
+     "anim": "lastrites",
+     "at": [
+      15,
+      27
+     ],
+     "power": 1.1
+    },
+    "gravesidechill": {
+     "name": "Graveside Chill",
+     "anim": "gravesidechill",
+     "at": [
+      24
+     ],
+     "power": 0.85
+    },
+    "bonebreaker": {
+     "name": "Bonebreaker",
+     "anim": "bonebreaker",
+     "at": [
+      11,
+      21
+     ],
+     "power": 0.75
+    },
+    "plantthemarker": {
+     "name": "Plant the Marker",
+     "anim": "plantthemarker",
+     "at": [
+      19
+     ],
+     "self": "summon"
+    },
+    "gravesreach": {
+     "name": "Grave's Reach",
+     "anim": "gravesreach",
+     "at": [
+      34
+     ],
+     "power": 1.15,
+     "shot": "orb"
+    },
+    "deadmarch": {
+     "name": "Dead March",
+     "anim": "deadmarch",
+     "at": [
+      34
+     ],
+     "power": 0.9,
+     "quake": true
+    }
+   }
+  },
+  {
+   "id": "barrow",
+   "name": "Barrow",
+   "full": "Barrow",
+   "bio": "A barrow-wight in the grave-plate of a lord nobody remembers.",
+   "faction": "undead",
+   "role": "melee",
+   "stands": 5.741,
+   "hp": 363,
+   "color": "#c7b98a",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      25
+     ],
+     "power": 1
+    },
+    "tombslab": {
+     "name": "Tomb Slab",
+     "anim": "tombslab",
+     "at": [
+      25
+     ],
+     "power": 1.2
+    },
+    "barrowwall": {
+     "name": "Barrow Wall",
+     "anim": "barrowwall",
+     "at": [
+      32
+     ],
+     "self": "ward"
+    },
+    "graspinghands": {
+     "name": "Grasping Hands",
+     "anim": "graspinghands",
+     "at": [
+      20
+     ],
+     "power": 0.7,
+     "quake": true
+    },
+    "cryptbreaker": {
+     "name": "Crypt Breaker",
+     "anim": "cryptbreaker",
+     "at": [
+      31
+     ],
+     "power": 1.55
+    },
+    "holdthegrave": {
+     "name": "Hold the Grave",
+     "anim": "holdthegrave",
+     "at": [
+      14
+     ],
+     "self": "ward"
+    },
+    "graveyardfence": {
+     "name": "Graveyard Fence",
+     "anim": "graveyardfence",
+     "at": [
+      24
+     ],
+     "self": "fury"
+    },
+    "burrow": {
+     "name": "Burrow",
+     "anim": "burrow",
+     "at": [
+      30
+     ],
+     "self": "ward"
+    },
+    "weightofthemound": {
+     "name": "Weight of the Mound",
+     "anim": "weightofthemound",
+     "at": [
+      13
+     ],
+     "power": 1.25
+    },
+    "thelordsdue": {
+     "name": "The Lord's Due",
+     "anim": "thelordsdue",
+     "at": [
+      22
+     ],
+     "self": "fury"
+    }
+   }
+  },
+  {
+   "id": "cadris",
+   "name": "Cadris",
+   "full": "Cadris Gravecall",
+   "bio": "Raises what the road leaves behind, and spends it freely.",
+   "faction": "undead",
+   "role": "ranged",
+   "stands": 4.745,
+   "hp": 290,
+   "color": "#3f5244",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      14
+     ],
+     "power": 1,
+     "shot": "dart"
+    },
+    "bonedart": {
+     "name": "Bone Dart",
+     "anim": "bonedart",
+     "at": [
+      14
+     ],
+     "power": 1.2,
+     "shot": "dart"
+    },
+    "charnelvolley": {
+     "name": "Charnel Volley",
+     "anim": "charnelvolley",
+     "at": [
+      13,
+      27
+     ],
+     "power": 0.85,
+     "shot": "dart"
+    },
+    "shamblingrise": {
+     "name": "Shambling Rise",
+     "anim": "shamblingrise",
+     "at": [
+      20
+     ],
+     "self": "summon"
+    },
+    "rotshot": {
+     "name": "Rot Shot",
+     "anim": "rotshot",
+     "at": [
+      14
+     ],
+     "power": 1.1,
+     "shot": "dart"
+    },
+    "marrowpierce": {
+     "name": "Marrow Pierce",
+     "anim": "marrowpierce",
+     "at": [
+      23
+     ],
+     "power": 1.5,
+     "shot": "dart"
+    },
+    "gripofthegrave": {
+     "name": "Grip of the Grave",
+     "anim": "gripofthegrave",
+     "at": [
+      20
+     ],
+     "power": 1.15,
+     "shot": "dart"
+    },
+    "charneltide": {
+     "name": "Charnel Tide",
+     "anim": "charneltide",
+     "at": [
+      16
+     ],
+     "power": 0.6,
+     "shot": "dart"
+    }
+   }
+  },
+  {
+   "id": "vaun",
+   "name": "Vaun",
+   "full": "Vaun Shroudfletch",
+   "bio": "Snaps out its own ribs for shot. Never needs to breathe to steady a throw.",
+   "faction": "undead",
+   "role": "ranged",
+   "stands": 4.56,
+   "hp": 276,
+   "color": "#44523f",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      15
+     ],
+     "power": 1,
+     "shot": "own"
+    },
+    "shroudcast": {
+     "name": "Shroudcast",
+     "anim": "shroudcast",
+     "at": [
+      15
+     ],
+     "power": 1.25,
+     "shot": "own"
+    },
+    "pallofbones": {
+     "name": "Pall of Bones",
+     "anim": "pallofbones",
+     "at": [
+      15,
+      42
+     ],
+     "power": 0.7,
+     "shot": "own"
+    },
+    "witheringshot": {
+     "name": "Withering Shot",
+     "anim": "witheringshot",
+     "at": [
+      15
+     ],
+     "power": 1.1,
+     "shot": "own"
+    },
+    "graveshot": {
+     "name": "Graveshot",
+     "anim": "graveshot",
+     "at": [
+      15
+     ],
+     "power": 1.65,
+     "shot": "own"
+    },
+    "scatterofbones": {
+     "name": "Scatter of Bones",
+     "anim": "scatterofbones",
+     "at": [
+      17
+     ],
+     "power": 0.55,
+     "shot": "own"
+    },
+    "ribsplitter": {
+     "name": "Rib-Splitter",
+     "anim": "ribsplitter",
+     "at": [
+      39
+     ],
+     "power": 1.2,
+     "shot": "own"
+    },
+    "holdtheshot": {
+     "name": "Hold the Shot",
+     "anim": "holdtheshot",
+     "at": [
+      45
+     ],
+     "power": 2.3,
+     "shot": "own"
+    }
+   }
+  },
+  {
+   "id": "mortessa",
+   "name": "Mortessa",
+   "full": "Mortessa",
+   "bio": "Necromancer of the Pale Host. Brings the coffin everywhere, for anyone.",
+   "faction": "undead",
+   "role": "support",
+   "stands": 4.475,
+   "hp": 290,
+   "color": "#9fc4a2",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      20
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "gravemend": {
+     "name": "Grave Mend",
+     "anim": "gravemend",
+     "at": [
+      16
+     ],
+     "self": "heal"
+    },
+    "secondburial": {
+     "name": "Second Burial",
+     "anim": "secondburial",
+     "at": [
+      30
+     ],
+     "self": "heal"
+    },
+    "coffin": {
+     "name": "Coffin",
+     "anim": "coffin",
+     "at": [
+      26
+     ],
+     "self": "heal"
+    },
+    "hexofruin": {
+     "name": "Hex of Ruin",
+     "anim": "hexofruin",
+     "at": [
+      14
+     ],
+     "shot": "orb",
+     "hex": true
+    },
+    "soulsiphon": {
+     "name": "Soul Siphon",
+     "anim": "soulsiphon",
+     "at": [
+      20
+     ],
+     "power": 1.1,
+     "shot": "orb"
+    },
+    "stolenhours": {
+     "name": "Stolen Hours",
+     "anim": "stolenhours",
+     "at": [
+      24
+     ],
+     "shot": "orb",
+     "hex": true
+    },
+    "chorusoftheinterred": {
+     "name": "Chorus of the Interred",
+     "anim": "chorusoftheinterred",
+     "at": [
+      16
+     ],
+     "self": "heal"
+    },
+    "pallofsilence": {
+     "name": "Pall of Silence",
+     "anim": "pallofsilence",
+     "at": [
+      26
+     ],
+     "shot": "orb",
+     "hex": true
+    }
+   }
+  },
+  {
+   "id": "riven",
+   "name": "Riven",
+   "full": "Riven",
+   "bio": "A hooded blade-thrower: he aims once, throws real swords, and calls them home.",
+   "faction": "stray",
+   "role": "ranged",
+   "stands": 4.441,
+   "hp": 247,
+   "color": "#ffd166",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      11
+     ],
+     "power": 1,
+     "shot": "own"
+    },
+    "sightedthrow": {
+     "name": "Sighted Throw",
+     "anim": "sightedthrow",
+     "at": [
+      11
+     ],
+     "power": 1.75,
+     "shot": "own"
+    },
+    "emptiedhands": {
+     "name": "Emptied Hands",
+     "anim": "emptiedhands",
+     "at": [
+      41
+     ],
+     "power": 1.2,
+     "shot": "own"
+    },
+    "fanofblades": {
+     "name": "Fan of Blades",
+     "anim": "fanofblades",
+     "at": [
+      17
+     ],
+     "power": 1.25,
+     "shot": "own"
+    },
+    "recallswords": {
+     "name": "Recall Swords",
+     "anim": "recallswords",
+     "at": [
+      14
+     ],
+     "self": "fury"
+    },
+    "barrier": {
+     "name": "Barrier",
+     "anim": "barrier",
+     "at": [
+      14
+     ],
+     "self": "ward"
+    }
+   }
+  },
+  {
+   "id": "automatonx",
+   "name": "Orin",
+   "full": "Orin",
+   "bio": "A foundry-cast rider who makes a weapon of whatever he is holding onto.",
+   "faction": "stray",
+   "role": "support",
+   "stands": 3.343,
+   "hp": 305,
+   "color": "#e8a548",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      16
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "spannerswing": {
+     "name": "Spanner Swing",
+     "anim": "spannerswing",
+     "at": [
+      16
+     ],
+     "power": 1.5
+    },
+    "piggybackrig": {
+     "name": "Piggyback Rig",
+     "anim": "piggybackrig",
+     "at": [
+      12
+     ],
+     "self": "fury"
+    },
+    "seizethearm": {
+     "name": "Seize the Arm",
+     "anim": "seizethearm",
+     "at": [
+      16
+     ],
+     "shot": "orb",
+     "hex": true
+    },
+    "rushbot": {
+     "name": "Rush Bot",
+     "anim": "rushbot",
+     "at": [
+      25
+     ],
+     "self": "summon"
+    },
+    "overclock": {
+     "name": "Overclock",
+     "anim": "overclock",
+     "at": [
+      20
+     ],
+     "self": "fury"
+    },
+    "hammerweld": {
+     "name": "Hammer Weld",
+     "anim": "hammerweld",
+     "at": [
+      29
+     ],
+     "self": "heal"
+    },
+    "blowthevalve": {
+     "name": "Blow the Valve",
+     "anim": "blowthevalve",
+     "at": [
+      18
+     ],
+     "power": 0.9,
+     "shot": "orb"
+    },
+    "platerig": {
+     "name": "Plate Rig",
+     "anim": "platerig",
+     "at": [
+      28
+     ],
+     "self": "fury"
+    }
+   }
+  },
+  {
+   "id": "shazrak",
+   "name": "Fin-Keeper Shazrak",
+   "full": "Fin-Keeper Shazrak",
+   "bio": "A sound-shaper who moves the war to his own time.",
+   "faction": "stray",
+   "role": "support",
+   "stands": 3.484,
+   "hp": 290,
+   "color": "#5fcad1",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      12
+     ],
+     "power": 1,
+     "shot": "orb"
+    },
+    "clarion": {
+     "name": "Clarion",
+     "anim": "clarion",
+     "at": [
+      12
+     ],
+     "power": 1.35,
+     "shot": "orb"
+    },
+    "manacairn": {
+     "name": "Mana Cairn",
+     "anim": "manacairn",
+     "at": [
+      18
+     ],
+     "self": "summon"
+    },
+    "quickeningstone": {
+     "name": "Quickening Stone",
+     "anim": "quickeningstone",
+     "at": [
+      18
+     ],
+     "self": "summon"
+    },
+    "unweavingstone": {
+     "name": "Unweaving Stone",
+     "anim": "unweavingstone",
+     "at": [
+      18
+     ],
+     "self": "summon"
+    },
+    "stormcairn": {
+     "name": "Storm Cairn",
+     "anim": "stormcairn",
+     "at": [
+      33
+     ],
+     "self": "summon"
+    },
+    "bulwarkstone": {
+     "name": "Bulwark Stone",
+     "anim": "bulwarkstone",
+     "at": [
+      18
+     ],
+     "self": "summon"
+    },
+    "bindingchord": {
+     "name": "Binding Chord",
+     "anim": "bindingchord",
+     "at": [
+      22
+     ],
+     "shot": "orb",
+     "hex": true
+    },
+    "manabattery": {
+     "name": "Mana Battery",
+     "anim": "manabattery",
+     "at": [
+      20
+     ],
+     "self": "fury"
+    },
+    "dissonance": {
+     "name": "Dissonance",
+     "anim": "dissonance",
+     "at": [
+      12
+     ],
+     "power": 0.75,
+     "shot": "orb"
+    },
+    "holdthenote": {
+     "name": "Hold the Note",
+     "anim": "holdthenote",
+     "at": [
+      12
+     ],
+     "self": "fury"
+    }
+   }
+  },
+  {
+   "id": "zulkan",
+   "name": "Zul'kan",
+   "full": "Zul'kan",
+   "bio": "Red orc exile. Controls the battlefield through bash and displacement.",
+   "faction": "stray",
+   "role": "melee",
+   "stands": 4.857,
+   "hp": 348,
+   "color": "#c47a3a",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      18
+     ],
+     "power": 1
+    },
+    "groundslam": {
+     "name": "Ground Slam",
+     "anim": "groundslam",
+     "at": [
+      20
+     ],
+     "power": 1.4,
+     "quake": true
+    },
+    "skywardsmash": {
+     "name": "Skyward Smash",
+     "anim": "skywardsmash",
+     "at": [
+      17
+     ],
+     "power": 1.6,
+     "launch": true
+    },
+    "warcry": {
+     "name": "War Cry",
+     "anim": "warcry",
+     "at": [
+      20
+     ],
+     "self": "fury"
+    },
+    "seismictoss": {
+     "name": "Seismic Toss",
+     "anim": "seismictoss",
+     "at": [
+      14
+     ],
+     "power": 1.2,
+     "launch": true
+    },
+    "ironstance": {
+     "name": "Iron Stance",
+     "anim": "ironstance",
+     "at": [
+      14
+     ],
+     "self": "ward"
+    },
+    "tremor": {
+     "name": "Tremor",
+     "anim": "tremor",
+     "at": [
+      26
+     ],
+     "power": 0.55,
+     "quake": true
+    },
+    "shockwave": {
+     "name": "Shockwave",
+     "anim": "shockwave",
+     "at": [
+      23
+     ],
+     "power": 0.8,
+     "quake": true
+    },
+    "haymaker": {
+     "name": "Haymaker",
+     "anim": "haymaker",
+     "at": [
+      19
+     ],
+     "power": 1.85
+    }
+   }
+  },
+  {
+   "id": "ryuunosuke",
+   "name": "Ryuunosuke",
+   "full": "Ryuunosuke",
+   "bio": "Masterless samurai with a permanent shadow clone.",
+   "faction": "stray",
+   "role": "melee",
+   "stands": 5.019,
+   "hp": 261,
+   "color": "#c04848",
+   "moves": {
+    "attack": {
+     "name": "Attack",
+     "anim": "attack",
+     "at": [
+      10
+     ],
+     "power": 1
+    },
+    "shadowmatrix": {
+     "name": "Shadow Matrix",
+     "anim": "shadowmatrix",
+     "at": [
+      26
+     ],
+     "power": 0.8
+    },
+    "iaijutsu": {
+     "name": "Iaijutsu",
+     "anim": "iaijutsu",
+     "at": [
+      18
+     ],
+     "power": 1.3
+    },
+    "markofdeath": {
+     "name": "Mark of Death",
+     "anim": "markofdeath",
+     "at": [
+      14
+     ],
+     "shot": "orb",
+     "hex": true
+    },
+    "smokeveil": {
+     "name": "Smoke Veil",
+     "anim": "smokeveil",
+     "at": [
+      38
+     ],
+     "self": "fury"
+    },
+    "twinslash": {
+     "name": "Twin Slash",
+     "anim": "twinslash",
+     "at": [
+      15
+     ],
+     "power": 1.8
+    },
+    "bladedance": {
+     "name": "Blade Dance",
+     "anim": "bladedance",
+     "at": [
+      18,
+      27
+     ],
+     "power": 0.5
+    },
+    "severance": {
+     "name": "Severance",
+     "anim": "severance",
+     "at": [
+      15
+     ],
+     "power": 1.4
+    },
+    "lingeringcut": {
+     "name": "Lingering Cut",
+     "anim": "lingeringcut",
+     "at": [
+      14
+     ],
+     "power": 1.15
+    }
+   }
+  },
+  {
+   "id": "warboar",
+   "name": "War Boar",
+   "full": "War Boar",
+   "bio": "Vashka's boar.",
+   "faction": "summons",
+   "role": "summon",
+   "stands": 1.912,
+   "hp": 200,
+   "color": "#8fe0a0",
+   "moves": {
+    "attack": {
+     "anim": "attack",
+     "at": [
+      16
+     ],
+     "power": 1,
+     "name": "Attack"
+    },
+    "gore": {
+     "anim": "gore",
+     "at": [
+      16
+     ],
+     "power": 1.3,
+     "name": "Gore"
+    }
+   }
+  },
+  {
+   "id": "scrapbot",
+   "name": "Scrapbot",
+   "full": "Scrapbot",
+   "bio": "Patchwork's helper.",
+   "faction": "summons",
+   "role": "summon",
+   "stands": 2.904,
+   "hp": 200,
+   "color": "#8fe0a0",
+   "moves": {
+    "attack": {
+     "anim": "attack",
+     "at": [
+      15
+     ],
+     "power": 1,
+     "name": "Attack",
+     "shot": "orb"
+    },
+    "beamburst": {
+     "anim": "beamburst",
+     "at": [
+      11,
+      18,
+      25
+     ],
+     "power": 0.5,
+     "name": "Beam Burst",
+     "shot": "orb"
+    }
+   }
+  },
+  {
+   "id": "rushbot",
+   "name": "Rush Bot",
+   "full": "Rush Bot",
+   "bio": "Orin's ram on wheels.",
+   "faction": "summons",
+   "role": "summon",
+   "stands": 2.904,
+   "hp": 200,
+   "color": "#8fe0a0",
+   "moves": {
+    "attack": {
+     "anim": "attack",
+     "at": [
+      18
+     ],
+     "power": 1.2,
+     "name": "Ram"
+    }
+   }
+  },
+  {
+   "id": "risen",
+   "name": "Risen",
+   "full": "Risen",
+   "bio": "What Cadris calls up from the road.",
+   "faction": "summons",
+   "role": "summon",
+   "stands": 4.611,
+   "hp": 200,
+   "color": "#8fe0a0",
+   "moves": {
+    "attack": {
+     "anim": "attack",
+     "at": [
+      16
+     ],
+     "power": 1,
+     "name": "Attack"
+    },
+    "grasp": {
+     "anim": "grasp",
+     "at": [
+      16
+     ],
+     "power": 1.2,
+     "name": "Grasp"
+    }
+   }
+  }
+ ]
+}
