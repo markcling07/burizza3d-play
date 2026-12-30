@@ -448,7 +448,8 @@ class Hero {
       else if (!busy && this.act !== this.acts.idle) { this.move = null; this.play('idle', { loop: true, fade: .22 }); }
     }
     if (sights) { const mark = unitBy(u.aimShot.target); if (mark && this.aim !== mark) this.faceTo(mark); }      // whatever else goes on, she keeps it on her mark
-    let yaw = (cls.contains('lookW') ? -1 : 1) * (this.info.turn ?? 1.2);                    // turned a little toward the player
+    const west = doing.has(u) || busy || t < this.aimT ? cls.contains('lookW') : u.side === 'e';      // the game leaves them turned to whoever they last helped: once it is done, back to the enemy
+    let yaw = (west ? -1 : 1) * (this.info.turn ?? 1.2);                    // turned a little toward the player
     const seenFrom = Math.atan2(camera.position.x - this.root.position.x, camera.position.z - this.root.position.z);
     if (this.info.turn == null) yaw += seenFrom;      // the same little for everyone: near the edge of the field the camera sees them from the front
     const darting = this.darting() && busy && this.aim;

@@ -16,7 +16,7 @@ function measure() {
   const long = Math.max(screen.width, screen.height), short = Math.min(screen.width, screen.height), v = visualViewport;
   const pinched = v && v.scale > 1.02;
   let w = v && !pinched ? Math.min(innerWidth, v.width) : innerWidth, h = v && !pinched ? Math.min(innerHeight, v.height) : innerHeight;
-  if (/CriOS/.test(navigator.userAgent)) {                // told it has the whole screen: take Chrome's bars off by hand
+  if (/CriOS/.test(navigator.userAgent) && !navigator.standalone) {                // told it has the whole screen: take Chrome's bars off by hand
     if (w > long - 45) w = long - 56;
     if (h > short - 45) h = short - 51;
   }
