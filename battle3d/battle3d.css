@@ -32,3 +32,22 @@
 .sideNote { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 9999; width: max-content; max-width: min(340px, 90vw); padding: 10px 14px; border-radius: 12px; background: #161925; border: 1px solid var(--accent); color: #f0e6d2; font-size: .9rem; text-align: center; }
 .sideNote[hidden] { display: none; }
 @media (orientation: portrait) and (max-width: 420px) { .fieldCtrls:has(.ffwdBtn:not([hidden])) .sideBtn { display: none; } }      /* no room for both on a narrow phone */
+/* The action bar on a sideways phone: skills, then Attack and Guard, then the backpack, every tile the same size with clear gaps, standing a little
+   above the field's edge. (A finger's 40px minimum used to be squeezed into 36px places, so the skills ran into each other and the items didn't match.) */
+@media (orientation: landscape) and (max-height: 540px) {
+  body[data-screen="battle"] .deck { --room: calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)); --gut: 14px; margin-bottom: 9px;
+    --tile: clamp(36px, calc((var(--room) - 82px) / 14), 44px); }                /* fourteen tiles, eleven small gaps and two wide ones always fit */
+  .deck::before { inset: -12px -8px -9px; border-radius: 0 0 10px 10px; }
+  .deckTop .agroup, .deckTop > #items { gap: 5px; }
+  .deckTop :is(.act, .item) { box-sizing: border-box; width: var(--tile); min-width: 0; height: var(--tile); min-height: 0; }
+  .deckTop .item.open { border: 1px dashed rgba(255, 255, 255, .22); }           /* an empty pocket still shows where it is */
+  .castfeed { bottom: 60px; }
+  /* With the log open the field is narrower: the skills keep a line to themselves, with the rest under them. */
+  body[data-screen="battle"]:not(.logHidden) .deck { --room: calc(100vw - min(38vw, 320px) - 40px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    --tile: clamp(36px, calc((var(--room) - 35px) / 8), 40px); }
+  body:not(.logHidden) .arena > .side { bottom: 84px; }
+  body:not(.logHidden) .castfeed { bottom: 104px; }
+  body:not(.logHidden) .deckTop { flex-wrap: wrap; row-gap: 5px; }
+  body:not(.logHidden) .deckTop > #acts { flex: 1 0 100%; }
+  body:not(.logHidden) .deckTop > #acts .agroup { justify-content: center; }
+}
