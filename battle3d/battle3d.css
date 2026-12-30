@@ -119,3 +119,12 @@
 .fxCard summary { cursor: pointer; padding: 7px 0; font-size: .82rem; font-weight: 700; color: var(--fg); }
 .fxCard .fxTips li { display: block; padding-left: 14px; position: relative; } .fxTips li::before { content: ''; position: absolute; left: 2px; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 @media (min-width: 620px) { .fxBar { grid-template-columns: minmax(200px, 1fr) auto; align-items: center; } }
+/* The sound button (sound.js) */
+.soundBtn { display: inline-flex; align-items: center; justify-content: center; }
+.soundBtn svg { width: 20px; height: 20px; flex: none; }
+.soundBtn.mute { color: #a29fb2; }
+@media (orientation: portrait) and (max-width: 430px) {                         /* a narrow phone: a second row in the village, slimmer buttons in battle */
+  .townHud .soundBtn { position: absolute; top: calc(100% + 6px); right: 0; }
+  .fieldCtrls { gap: 4px; }
+  .fieldCtrls :is(#btn3d, .sideBtn, .soundBtn) { width: 38px; min-width: 0; padding-inline: 0; }
+}
