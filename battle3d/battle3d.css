@@ -71,3 +71,16 @@
   .fieldBar > .round { height: 32px; }
 }
 @media (orientation: landscape) and (max-height: 540px) { html.fitted .topBack { right: calc(100vw - var(--fitW) + 12px); } }
+/* Copy your save (savecopy.js) */
+.saveDlg { width: min(420px, calc(100vw - 24px)); max-height: calc(100dvh - 16px); overflow: auto; }
+.saveDlg textarea { box-sizing: border-box; width: 100%; margin: 0 0 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--fg); font: 16px/1.35 ui-monospace, monospace; resize: none; word-break: break-all; }
+.saveDlg p { margin-bottom: 10px; } .saveDlg textarea + p { min-height: 1.3em; }
+.saveDlg .btns + p { margin-top: 14px; }
+.saveDlg .saveSay { color: var(--accent); } .saveDlg .saveSay.bad { color: var(--bad); } .saveDlg .saveSay:empty { display: none; }
+.saveFirst { width: 100%; } .saveFirst[hidden] { display: none; }
+@media (orientation: landscape) and (max-height: 540px) {
+  .saveDlg { width: min(520px, calc(var(--fitW, 100vw) - 24px)); max-height: calc(var(--fitH, 100dvh) - 12px); padding: 10px 14px; margin: 6px auto auto max(12px, calc((var(--fitW, 100vw) - 520px) / 2)); }
+  .saveDlg h2 { font-size: 1.15rem; margin-bottom: 2px; } .saveDlg p { font-size: .82rem; margin-bottom: 6px; } .saveDlg .btns + p { margin-top: 6px; }
+  .saveDlg textarea { height: 44px; margin-bottom: 6px; }
+  #selectScreen .tray > .saveFirst { order: -1; }
+}
