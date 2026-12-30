@@ -99,3 +99,23 @@
 /* In champion select the faces stand straight on the screen, without a plate: only a soft glow behind them, and the shoulders fade out. */
 #factionList .roster .pick .pic .face3d { position: absolute; box-shadow: none; background: radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--glow) 62%, transparent), color-mix(in srgb, var(--glow) 22%, transparent) 45%, transparent 70%) !important; }
 #factionList .roster .pick .pic .face3d > img { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+/* The guide's Effects tab (effects.js) */
+.fxBook { display: grid; gap: 10px; margin-top: 10px; min-width: 0; }
+.fxBar { display: grid; gap: 8px; }
+.fxFind { box-sizing: border-box; width: 100%; min-height: 42px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--fg); font-family: inherit; font-size: 16px; }
+.fxFind:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.fxBook .note { margin: 0; } .fxCard[hidden], .fxBook .note[hidden] { display: none; }
+.fxList { align-items: start; }
+.fxCard h4 { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.fxPic { display: inline-grid; flex: none; } .fxPic .statusico { width: 26px; height: 26px; }
+.fxKind { margin-left: auto; font-size: .68rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; color: #9fb4cf; }
+.fxKind.good { color: var(--good); } .fxKind.bad { color: var(--bad); }
+.entry.fxCard p.fxWhat { color: var(--fg); font-size: .92rem; }
+.fxCard h5 { margin: 9px 0 3px; font-size: .76rem; color: var(--accent); }
+.fxCard ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .84rem; color: var(--muted); }
+.fxCard li { display: flex; align-items: center; gap: 8px; min-width: 0; } .fxCard li b { color: var(--fg); margin-right: 3px; }
+.fxCard li img { width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--panel-hi); }
+.fxCard ul + p, .fxCard details + p, .fxCard p + p { margin-top: 5px; }
+.fxCard summary { cursor: pointer; padding: 7px 0; font-size: .82rem; font-weight: 700; color: var(--fg); }
+.fxCard .fxTips li { display: block; padding-left: 14px; position: relative; } .fxTips li::before { content: ''; position: absolute; left: 2px; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+@media (min-width: 620px) { .fxBar { grid-template-columns: minmax(200px, 1fr) auto; align-items: center; } }
