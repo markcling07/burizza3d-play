@@ -35,7 +35,7 @@
 /* The action bar on a sideways phone: skills, then Attack and Guard, then the backpack, every tile the same size with clear gaps, standing a little
    above the field's edge. (A finger's 40px minimum used to be squeezed into 36px places, so the skills ran into each other and the items didn't match.) */
 @media (orientation: landscape) and (max-height: 540px) {
-  body[data-screen="battle"] .deck { --room: calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)); --gut: 14px; margin-bottom: 9px;
+  body[data-screen="battle"] .deck { --room: calc(var(--fitW, 100vw) - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)); --gut: 14px; margin-bottom: 9px;
     --tile: clamp(36px, calc((var(--room) - 82px) / 14), 44px); }                /* fourteen tiles, eleven small gaps and two wide ones always fit */
   .deck::before { inset: -12px -8px -9px; border-radius: 0 0 10px 10px; }
   .deckTop .agroup, .deckTop > #items { gap: 5px; }
@@ -43,7 +43,7 @@
   .deckTop .item.open { border: 1px dashed rgba(255, 255, 255, .22); }           /* an empty pocket still shows where it is */
   .castfeed { bottom: 60px; }
   /* With the log open the field is narrower: the skills keep a line to themselves, with the rest under them. */
-  body[data-screen="battle"]:not(.logHidden) .deck { --room: calc(100vw - min(38vw, 320px) - 40px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  body[data-screen="battle"]:not(.logHidden) .deck { --room: calc(var(--fitW, 100vw) - min(38vw, 320px) - 40px - env(safe-area-inset-left) - env(safe-area-inset-right));
     --tile: clamp(36px, calc((var(--room) - 35px) / 8), 40px); }
   body:not(.logHidden) .arena > .side { bottom: 84px; }
   body:not(.logHidden) .castfeed { bottom: 104px; }
@@ -51,3 +51,23 @@
   body:not(.logHidden) .deckTop > #acts { flex: 1 0 100%; }
   body:not(.logHidden) .deckTop > #acts .agroup { justify-content: center; }
 }
+/* Held to the part of a sideways phone that the browser's own bars leave free (fit.js measures it) */
+@media (orientation: landscape) and (max-height: 540px) {
+  html.fitted body[data-screen] .wrap { width: var(--fitW); max-width: none; margin: 0; }
+  html.fitted body:is([data-screen="battle"], [data-screen="select"], [data-screen="skills"]) .wrap, html.fitted .town { height: var(--fitH); }
+  html.fitted .overlay { right: auto; bottom: auto; width: var(--fitW); height: var(--fitH); }
+}
+/* Sideways, a champion's size follows the field's height as well as its width, so the back row's names stay clear of the buttons on top */
+@media (orientation: landscape) and (max-height: 540px) and (pointer: coarse) {
+  body[data-screen="battle"] { --tall: var(--fitH, 100dvh); }
+  .arena.on3d .unit { --size: calc(clamp(46px, min(13cqw, var(--tall) * .225), 150px) * (.78 + var(--y, 80) * .0036)); }
+  .arena.on3d .unit.summon { --size: calc(clamp(38px, min(9.5cqw, var(--tall) * .17), 110px) * (.78 + var(--y, 80) * .0036)); }
+  .arena.on3d .unit.elite { --size: calc(clamp(60px, min(17cqw, var(--tall) * .29), 190px) * (.78 + var(--y, 80) * .0036)); }
+  .arena.on3d .unit.boss { --size: clamp(76px, min(21cqw, var(--tall) * .38), 230px); }
+  .arena.on3d > .side { top: 26px; }
+  .fieldBar { margin-top: 4px; align-items: flex-start; }
+  .fieldBar .speedBtn { height: 32px; min-height: 0; }
+  .wxPill { top: 4px; height: 32px; min-height: 0; }
+  .fieldBar > .round { height: 32px; }
+}
+@media (orientation: landscape) and (max-height: 540px) { html.fitted .topBack { right: calc(100vw - var(--fitW) + 12px); } }
