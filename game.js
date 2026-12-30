@@ -1147,7 +1147,7 @@ const ROSTER = [
                 they still act, they simply cannot cross the field to do it, so a berserker is
                 left swinging at nothing while a shooter barely notices. That asymmetry is the
                 point: it is a tank's tool for pinning the thing that came for the back line. */
-             D('Gore and Pin', 'Deals 130% ATK damage and Roots the target for 2 turns: it can still act, but it cannot cross the field to do it.', 3, 1.3, { fx: [['rooted', 2]] })],
+             D('Gore and Pin', 'Deals 130% ATK damage and Roots the target for 2 turns: it can still act, but it cannot cross the field to do it.', 3, 1.3, { fx: [['rooted', 3] /* 3D COPY ONLY: 3 holds two of its turns */] })],
     passive: P('Thick Skull', 'Immune to Stun and Stagger.', { immune: ['stun', 'stagger'] }),
     /* Thick Skull is the one that lets her keep acting; this is the one that makes being hit
        cost the attacker something. It reads off the attacker's role, so it is worthless against
@@ -1491,17 +1491,18 @@ const ROSTER = [
     nature: { name: 'Evergreen', desc: 'Each of her turns, the oldest curse on her falls away like a dead leaf.', evergreen: 1 },
     skills: [H('Regrowth', 'Heals an ally for 220% ATK. Applies Regen for 3 turns.', 2, 2.2, { fx: [['regen', 3, 0.8]] }),
              H('Bloom of Spring', 'Heals all allies for 100% ATK. Cleanses all debuffs. Applies Regen for 3 turns.', 5, 1.0, { all: true, cleanse: true, fx: [['regen', 3, 0.6]] }),
-             D('Entangle', 'Deals 70% ATK damage. Roots target: Applies Slow for 2 turns and Stagger.', 3, 0.7, { magic: true, fx: [['slow', 2], ['stagger', 1]], roots: true }),
+             D('Entangle', 'Deals 70% ATK damage. Roots the target for 2 turns: it can still act, but it cannot cross the field to do it. Applies Slow for 2 turns and Stagger.', 3, 0.7, { magic: true, fx: [['rooted', 3], ['slow', 2], ['stagger', 1]], roots: true }),
              B('Barkskin', 'Shields an ally for 2 turns. Wards for 2 turns: -60% damage taken.', 4, 'ally', [['shield', 2], ['ward', 2]], { aiTarget: 'lowest' }),
-             D('Thornlash', 'Deals 80% ATK damage. Roots target: Applies Slow and Exposed for 2 turns (+25% damage taken).', 3, 0.8, { magic: true, fx: [['slow', 2], ['exposed', 3]], roots: true }),
+             D('Thornlash', 'Deals 80% ATK damage. Roots the target for 2 turns: it can still act, but it cannot cross the field to do it. Applies Slow and Exposed for 2 turns (+25% damage taken).', 3, 0.8, { magic: true, fx: [['rooted', 3], ['slow', 2], ['exposed', 3]], roots: true }),
              B('Wind at the Back', 'Hastens an ally for 3 turns. Removes Slow.', 4, 'ally', [['haste', 4]], { shedSlow: true }),
              /* Her control was all single-target — Entangle and Thornlash take one enemy out
                 of the walk at a time, which is no answer at all to a line that charges
                 together. This is the same briar across the whole field. Deliberately the
                 weakest damage she has: the Slow is the skill, the 60% is a courtesy.
-                `roots: true` is the ART flag (it grows thorns at the feet of a landed Slow),
-                not the `rooted` STATUS — the same thing her other two do, kept consistent. */
-             D('Grasping Roots', 'Deals 60% ATK damage to all enemies and Slows them for 2 turns — the briars come up through the whole line at once.', 4, 0.6, { magic: true, aoe: true, fx: [['slow', 2]], roots: true }),
+                3D COPY ONLY (in the real game these three only Slow): all of them lay the `rooted` STATUS.
+                Durations tick at the START of the victim's turn, so 3 holds two of its turns and 2 holds
+                one. `roots: true` is the ART flag: thorns at its feet while that Root lasts. */
+             D('Grasping Roots', 'Deals 60% ATK damage to all enemies, Roots them for 1 turn and Slows them for 2 — the briars come up through the whole line at once. A Rooted fighter can still act, but it cannot cross the field to do it.', 4, 0.6, { magic: true, aoe: true, fx: [['rooted', 2], ['slow', 2]], roots: true }),
              /* No mending in this one, and that is the point: everything else she gives the
                 warband arrives as health, which a Hex halves and a Grave Pall thins. Thorns is
                 paid by whoever is swinging, so nothing that weakens healing touches it — and
@@ -1517,7 +1518,7 @@ const ROSTER = [
          Slow, Exposed or Stagger (Entangle, Thornlash and the new Grasping Roots), and a turn
          more on each is the difference between a line that is inconvenienced and one that
          never arrives. The control build, against the two support builds. */
-      P('Deeproot', 'The wood does not let go: every Slow, Exposed and Weaken she lays holds a turn longer.', { fxLonger: 1 })] },
+      P('Deeproot', 'The wood does not let go: every Root, Slow, Exposed and Weaken she lays holds a turn longer.', { fxLonger: 1 })] },
 
   // ---- The Tideborn ----
   { id: 'tharos', name: 'Tharos Razorfin', short: 'Tharos', faction: 'tide', role: 'melee', bio: 'Shark-folk trident warrior.',
@@ -1736,7 +1737,7 @@ const ROSTER = [
                 `hurl` is only the RULES, though: on its own it draws Mordrek's falling grave
                 cross (hurlCross), which is what Stoop showed until `dive` gave her her own
                 look — she goes up off the field and drops on them herself (stoopDive). */
-             D('Stoop', 'She folds her wings and drops. 200% ATK damage from directly above: cannot miss, ignores armor, and nobody can step into its path.', 4, 2.0, { noDodge: true, pierce: true, hurl: true, dive: true }),
+             D('Stoop', 'She folds her wings and drops. 200% ATK damage from directly above: cannot miss, ignores armor, and nobody can step into its path.', 4, 2.0, { noDodge: true, pierce: true, hurl: true, dive: true, move: true /* 3D COPY ONLY: roots hold her down */ }),
              /* Her first area skill, and it is shaped to be hers rather than anyone's: two thin
                 passes rather than one blast, so Flurry turns it into three. A champion whose
                 passive adds a hit should have something for it to add to besides single marks. */
@@ -1826,7 +1827,7 @@ const ROSTER = [
                 under the mark and what is down there takes hold of its legs. Rooted rather than
                 Slowed on purpose — Slow is a tax on a unit's speed, Rooted stops it crossing the
                 field at all, which is what hands reaching out of the earth actually do. */
-             D('Grave\'s Reach', 'Deals 115% ATK damage. The ground opens and the dead take hold: Roots the target for 2 turns — it can still act, but it cannot cross the field to do it.', 3, 1.15, { gravpull: true, fx: [['rooted', 2]] }),
+             D('Grave\'s Reach', 'Deals 115% ATK damage. The ground opens and the dead take hold: Roots the target for 2 turns — it can still act, but it cannot cross the field to do it.', 3, 1.15, { gravpull: true, fx: [['rooted', 3] /* 3D COPY ONLY: 3 holds two of its turns */] }),
              /* His Nature is called The Slow March, and until now nothing in the kit marched. Every
                 other melee skill in the game opens with dashTo — a run-in at the mark. `groundSlam`
                 is the one flag that refuses it: the caster walks into the enemy formation, brings
@@ -6155,8 +6156,8 @@ function applyHitEffects(u, t, o) {
   if (o.splashBash && t.hp > 0) {
     for (const f of openFoes(u)) if (f !== t && f.hp > 0) addFx(f, 'bash', o.splashBash);
   }
-  // Entangle: mark the Slow it landed as rooted, so thorny roots grow at the target's feet (syncStatusFx).
-  if (o.roots && has(t, 'slow')) has(t, 'slow').roots = true;
+  // Entangle: mark the Root it landed, so thorny roots grow at the target's feet while it holds (syncStatusFx). 3D COPY ONLY.
+  if (o.roots && has(t, 'rooted')) has(t, 'rooted').roots = true;
   for (const [id, turns, p] of o.chanceFx || []) if (chance(p)) { addFx(t, id, turns); ownFx(u, t, id); }
   // THE RIFTBORN: this hit carries a Force (the skill's, or the champion's own) — charge or detonate.
   if (o.knockback && t.hp > 0) {
@@ -15380,6 +15381,7 @@ const SPEED_LORE = [
   ['Rounds', 'An Agility-10 champion acts about once per round. Rounds drive High Tide, and the weather changes every 3 of them.'],
   ['Stun and Overheat', 'The icon freezes in place for about one round.', ['stun', 'overheat']],
   ['Slow', 'The icon crawls along at 60% speed.', ['slow']],
+  ['Rooted', 'Held in place, not stunned: the icon keeps running and the fighter still takes its turns, but it cannot cross the field. Melee attacks and anything that carries it to a target are shut off; Guard, ranged attacks and spells cast on the spot still work.', ['rooted']],
   ['Stagger', 'The icon keeps stopping and starting for about a round and a half.', ['stagger']],
   ['Counting turns', `Most effects count YOUR turns: "2 turns" means the next two turns you take. A few cannot — Bash, the Coffin and a Fear that drives you back all stop you taking turns at all, so there are no turns of yours left to count. Those count every turn on the field instead, whoever takes it, and that is why their text says "whoever takes them".`],
   ['Bash', 'Knocked clean off the speed bar. The icon stays put and the fighter takes no turn at all until the Bash wears off — counted in turns on the field, whoever takes them, because a bashed fighter takes none of their own.', ['bash']],
@@ -18479,7 +18481,7 @@ const STATUS_FX = ['stride', 'taunt', 'roots', 'soaked', 'poison', 'bleed', 'bur
 const ROOTS_GROW_MS = 585;  // roots-grow.webp plays once (13 frames x 45 ms), then the looping roots.webp takes over
 // 'stride' = a breeze at the feet of everyone sped up by Elowen's Forest Stride (same test as barAgi).
 const statusOn = (u, id) => (id === 'soaked' ? soaked(u)
-  : id === 'roots' ? u.effects.some((e) => e.id === 'slow' && e.roots)
+  : id === 'roots' ? u.effects.some((e) => e.id === 'rooted' && e.roots)
   : id === 'stride' ? alliesOf(u).some((a) => pv(a).haste) : has(u, id));
 function syncStatusFx(el, u) {
   const host = el.querySelector('.stfx');
