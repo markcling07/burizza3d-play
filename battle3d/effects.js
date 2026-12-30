@@ -410,7 +410,20 @@ export function makeEffects({ arena, scene, camera, heroes, field, groundAt, see
     'muzzle-fire'(el) { const d = /-1/.test(el.style.transform) ? -1 : 1, { p, S } = at3(px(el, 'left'), px(el, 'top'), .2), q = spin(Z, -d * Math.PI / 2); show(lifeOf(el, .26), (k) => { const s = Math.sin(Math.min(1, k * 1.6 + .2) * Math.PI); stamp('tongue', 'hot', p, q, 2 * S * s, 2.6 * S * s, 2 * S * s, '#ff7a14', 1); stamp('tongue', 'hot', p, q, S * s, 1.6 * S * s, S * s, '#ffd24a', 1); shine(p, '#ffb050', 90 * s); }); for (let i = 0; i < 7; i++) ember(p, S, '#ffd070', 6, { v: V(d * rand(5, 12) * S, spread(3 * S), spread(2 * S)) }); },
     'muzzle-smoke'(el) { const { p, S } = at3(px(el, 'left'), px(el, 'top'), .2); smoke(p, S, { c: '#cfcac4', a: .5, r: 1, life: 1, up: .8 }); },
     stormflash(el) { const b = theirs(parseFloat(el.style.getPropertyValue('--fx')), parseFloat(el.style.getPropertyValue('--fy'))); if (!b) return; blaze(b.chest, '#9fdcff', 260, .3); flash(b.chest, 2.4 * b.S, '#8fd2ff', .2); ring(b.foot, b.S, { from: .5, to: 4, life: .45, c: '#8fd2ff' }); for (let i = 0; i < 14; i++) ember(b.chest, b.S, '#a8e4ff', 12); },
-    lasersight(el) { show(1e4, (k, t) => { const w = px(el, 'width'), a = (parseFloat(el.style.rotate) || angleOf(el) * 180 / Math.PI) * Math.PI / 180, x = px(el, 'left'), y = px(el, 'top'), A = at3(x, y, .2), B = at3(x + Math.cos(a) * w, y + Math.sin(a) * w, .8); rod('hot', A.p, B.p, .035 * A.S, '#ff2a2a', .9); rod('halo', A.p, B.p, .12 * A.S, '#ff2a2a', .5); stamp('ball', 'hot', B.p, null, .3 * B.S, .3 * B.S, .3 * B.S, '#ff3a3a', .8 + Math.sin(t * 9) * .2); glowAt(B.p, .5 * B.S, '#ff3030', .8); }, el); },
+    // From the end of the musket she is really holding to the head of the one she is aiming at.
+    lasersight(el) {
+      const u = [...heroes.keys()].find((x) => x.laserEl === el);
+      show(1e4, (k, t) => {
+        const mark = u?.aimShot && unitBy(u.aimShot.target), A = u && on(u), B = mark && mark.hp > 0 && on(mark);
+        if (!A?.h || !B || el.style.visibility === 'hidden') return;
+        const from = A.h.muzzle('slug', B.foot), to = B.h ? boneAt(B.h, /^head/, B.head) : B.head.clone();
+        if (!from) return;
+        to.y += .3 * B.S;
+        to.add(spare.subVectors(from, to).normalize().multiplyScalar(.55 * B.S));
+        rod('hot', from, to, .035 * A.S, '#ff2a2a', .9); rod('halo', from, to, .12 * A.S, '#ff2a2a', .5);
+        stamp('ball', 'hot', to, null, .3 * B.S, .3 * B.S, .3 * B.S, '#ff3a3a', .8 + Math.sin(t * 9) * .2); glowAt(to, .5 * B.S, '#ff3030', .8);
+      }, el);
+    },
     graveshine(el) { const a = parseFloat(el.style.transform.match(/rotate\((-?[\d.]+)/)?.[1] || 0) * Math.PI / 180, x = px(el, 'left'), y = px(el, 'top'), w = px(el, 'width'), A = at3(x, y, .2), B = at3(x + Math.cos(a) * w, y + Math.sin(a) * w, 0), d = V().subVectors(B.p, A.p), len = d.length(), q = new THREE.Quaternion().setFromUnitVectors(V(0, -1, 0), d.normalize()), r = 2.8 * B.S; show(lifeOf(el, 1), (k, t) => { const f = smoothstep(k, .25, .5) * (1 - smoothstep(k, .7, 1)); for (const [s, o] of [[2, .5], [1.2, .6], [.5, .8]]) stamp('cone', 'halo', A.p, q, r * s, len * 1.12, r * s, '#58f09a', o * f); glowAt(A.p, 1.3 * A.S * f, '#8cffc0', 1); if (f > .5) { flame(B.p.clone().add(V(spread(1.4 * B.S), spread(2 * B.S), 0)), B.S, { c: '#2fd070', c2: '#0a6a48', r: .7 }); shine(B.p, '#4af08a', 70 * f); } }); },
     ropebind(el, u) { show(3e4, (k, t) => { const b = u && on(u); if (!b) return; for (let i = 0; i < 3; i++) { const p = b.up(.42 + i * .14), w = (2.5 - Math.abs(i - 1) * .2) * b.S, q = turned(Z, Math.sin(t * 5 + i) * .1); stamp('band', 'hot', p, q, w, 3 * b.S, w * .85, '#c0203a', 1); stamp('band', 'halo', p, q, w, 8 * b.S, w * .85, '#ff3050', .4); } }, el); },
     'rites-drop'(el) { const u = allUnits().find((x) => String(x.uid) === el.dataset.on), n = arena.querySelectorAll(`.rites-drop[data-on="${el.dataset.on}"]`).length - 1, life = lifeOf(el, .4), born = now(); show(3e4, (k, t) => { const b = u && on(u); if (!b) return; const s = Math.min(1, (t - born) / life); ironCross(b.foot.clone().add(V((n % 2 ? -1.6 : 1.6) * b.S, 22 * b.S * (1 - s * s) - .3 * b.S, .9 * b.S)), turned(Z, RITES[(n + 1) % 2]).clone(), b.S, 1.05); }, el); },

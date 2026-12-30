@@ -353,7 +353,47 @@ class Hero {
     if (this.fallen || (this.move && now() < this.until)) return;        // never cut its own swing short
     this.play('hit', { fade: .05, speed: pace() });
   }
-  faceTo(t) { this.aim = t; this.aimT = now() + 1.2; }
+  faceTo(t) { if (t && t !== this.u) { if (this.aim !== t) this.aimAt = null; this.aim = t; this.aimT = now() + 1.2; } }
+  // Which way the head looks through a clip, frame by frame, measured from straight ahead. Some stand or swing twisted
+  // (Tharos, Vesper), and the model has to be turned by that much for them to look at their target.
+  look(act) {
+    this.looks ||= new Map();
+    const clip = act?.getClip();
+    if (!clip) return { all: [0], mid: 0, spins: false };
+    if (this.looks.has(clip)) return this.looks.get(clip);
+    let mesh = null, head = null;
+    this.model.traverse((o) => { if (o.isSkinnedMesh && !head) { head = o.skeleton.bones.find((b) => /^head$/i.test(b.name)); if (head) mesh = o; } });
+    const all = [];
+    if (head) {
+      const chain = [], rest = new THREE.Quaternion().setFromRotationMatrix(mesh.skeleton.boneInverses[mesh.skeleton.bones.indexOf(head)]), q = new THREE.Quaternion(), one = new THREE.Quaternion(), way = new THREE.Vector3();
+      for (let b = head; b && b !== this.model; b = b.parent) { const track = clip.tracks.find((k) => k.name === `${b.name}.quaternion`); chain.unshift(track ? track.createInterpolant() : b.quaternion.clone()); }
+      for (let f = 0, last = 0; f <= clip.duration * 24; f++) {
+        q.identity();
+        for (const c of chain) q.multiply(c.evaluate ? one.fromArray(c.evaluate(f / 24)) : c);
+        way.set(0, 0, 1).applyQuaternion(q.multiply(rest));
+        if (Math.hypot(way.x, way.z) > .35) last = Math.atan2(way.x, way.z);      // looking straight up or down says nothing
+        all.push(last);
+      }
+    }
+    if (!all.length) all.push(0);
+    const found = { all, mid: [...all].sort((a, b) => a - b)[all.length >> 1], spins: Math.max(...all) - Math.min(...all) > 3.4 };
+    this.looks.set(clip, found);
+    return found;
+  }
+  // How far to turn the model back so the face stays on the target. A swing may still carry the head up to 30 degrees
+  // off, and a full spin is left alone.
+  // Mara's musket lies straight ahead of the model in every one of her moves, though her head and shoulders are turned to sight along it.
+  gunner() { return this.acts.powderaim && ![this.acts.idle, this.acts.run, this.acts.hit, this.acts.fall].includes(this.act); }
+  darting() { return this.act === this.acts.danceofknives; }     // Seraxa: the game jumps her from one side of the mark to the other, and her animation turns too. Only the mark counts.
+  twist() {
+    const own = this.look(this.acts.idle).mid;
+    if (!this.act || this.act === this.acts.idle || this.act === this.acts.run) return own;
+    const { all, spins } = this.look(this.act), here = all[Math.min(all.length - 1, Math.round(this.act.time * 24))];
+    if (this.darting()) return here;
+    if (spins) return own;
+    const off = here - own;
+    return own + Math.sign(off) * Math.max(0, Math.abs(off) - .52);
+  }
   leave() {
     scene.remove(this.root);
     this.mixer.stopAllAction();
@@ -397,21 +437,34 @@ class Hero {
     this.px = x;
     if (Math.abs(vx) > half * 1.1 && !cls.contains('down')) { this.runT = t + .09; this.runDir = Math.sign(vx); }
     const running = t < this.runT, busy = t < this.until;
+    const sights = u.aimShot && this.acts.powderaim;                    // Mara, waiting to let Powder Shot off: down on one knee, musket up, until it goes
     const down = cls.contains('down') && u.hp <= 0;
     if (down && !this.fallen) { this.fallen = true; this.move = null; this.play('fall', { fade: .08, speed: Math.min(1.4, pace()) }); }
     else if (!down && this.fallen) { this.fallen = false; this.play('idle', { loop: true, fade: .5 }); }
     if (!this.fallen) {
       const swinging = busy && this.move && t < this.lastHit + .12;
       if (running && !swinging) { if (this.act !== this.acts.run) { this.move = null; this.play('run', { loop: true, speed: 1.25, fade: .08 }); } }
+      else if (!busy && sights) { if (this.act !== sights) { this.move = null; this.play('powderaim', { fade: .2, from: .5 }); } }
       else if (!busy && this.act !== this.acts.idle) { this.move = null; this.play('idle', { loop: true, fade: .22 }); }
     }
+    if (sights) { const mark = unitBy(u.aimShot.target); if (mark && this.aim !== mark) this.faceTo(mark); }      // whatever else goes on, she keeps it on her mark
     let yaw = (cls.contains('lookW') ? -1 : 1) * (this.info.turn ?? 1.2);                    // turned a little toward the player
-    if (running) yaw = this.runDir * 1.35;
-    else if (this.info.turn == null && t < (this.aimT || 0) && this.aim && heroes.get(this.aim)) {
-      const to = heroes.get(this.aim).root.position, me = this.root.position;
-      yaw = clamp(Math.atan2(to.x - me.x, (to.z - me.z) * .5), -2.2, 2.2);
+    const seenFrom = Math.atan2(camera.position.x - this.root.position.x, camera.position.z - this.root.position.z);
+    if (this.info.turn == null) yaw += seenFrom;      // the same little for everyone: near the edge of the field the camera sees them from the front
+    const darting = this.darting() && busy && this.aim;
+    if (running && !darting) yaw = this.runDir * 1.35;
+    else if (this.info.turn == null && this.aim && (t < this.aimT || doing.has(u) || sights || (busy && this.move))) {      // for as long as the skill lasts
+      const at = heroes.get(this.aim), me = this.root.position, sk = doing.get(u)?.sk;
+      const all = (sk?.o?.aoe || sk?.target === 'allEnemies') && this.aim.side !== u.side && !(t < this.pickedT) ? [...heroes].filter(([x, h]) => h && x.side !== u.side && x.hp > 0 && !x.inert) : [];
+      if (all.length > 1) { this.aimAt = new THREE.Vector3(); for (const [, h] of all) this.aimAt.addScaledVector(h.root.position, 1 / all.length); }     // a blow at everyone goes at the middle of them
+      else if (at) (this.aimAt ||= new THREE.Vector3()).copy(at.root.position);
+      if (this.aimAt && Math.hypot(this.aimAt.x - me.x, this.aimAt.z - me.z) > .4) yaw = clamp(Math.atan2(this.aimAt.x - me.x, (this.aimAt.z - me.z) * .6), -2.7, 2.7);
+      const across = this.aimAt ? this.aimAt.x - me.x : 0;                // a target across the field, nearer the camera: still seen from the side, not from the front
+      if (across > 3) yaw = Math.max(yaw, Math.min(yaw + .3, seenFrom + .8)); else if (across < -3) yaw = Math.min(yaw, Math.max(yaw - .3, seenFrom - .8));
     }
-    this.yaw += Math.atan2(Math.sin(yaw - this.yaw), Math.cos(yaw - this.yaw)) * Math.min(1, dt * 12);
+    if (this.aimAt && !running && !this.fallen && this.gunner()) yaw = Math.atan2(this.aimAt.x - this.root.position.x, this.aimAt.z - this.root.position.z);     // it is the musket that points at them
+    else if (this.info.turn == null) yaw -= this.fallen ? 0 : this.twist();
+    this.yaw += Math.atan2(Math.sin(yaw - this.yaw), Math.cos(yaw - this.yaw)) * (darting ? 1 : Math.min(1, dt * 12));
     this.model.rotation.y = this.yaw;
 
     // glow: a white flash when hit, red as a machine overheats, green while undying, blue when frozen
@@ -473,12 +526,18 @@ const wrap = (name, make) => { const old = game[name]; if (typeof old !== 'funct
 const current = (u, sk) => sk || doing.get(u)?.sk;
 const markOf = (u, tg) => tg || doing.get(u)?.t || null;
 
+// The Salvage Bot shoots from where it stands, with the Scrapbot's beam, instead of walking up to its target. Changed here, for the 3D game only.
+SUMMONS.deathbot.role = 'ranged';
+PROJ_ATTACK.deathbot = PROJ_SKILL['Overload Burst'] = PROJ_ATTACK.scrapbot;
+
 // The drawn champions' animation clips are hidden in 3D, so don't download and decode them. The game copes without a clip
 // already. They are fetched after all if a model fails to load or the player switches back to the drawn field.
 const failed = new Set(), in3d = (u) => on && !!modelFor(u) && !failed.has(artOf(u));
 wrap('animImgHTML', (old) => (u) => (in3d(u) ? '' : old(u)));
 wrap('prefetchClips', (old) => function () { if (!allUnits().some((u) => in3d(u))) return old(); });
 const drawInstead = () => { if (state.screen === 'battle') attachClips(); };
+// The game turns everyone toward what they are about to act on, the nearest foe for an area skill. The model turns with them.
+wrap('faceTarget', (old) => function (u, t) { heroOf(u)?.faceTo(t); return old(u, t); });
 wrap('doAction', (old) => async function (u, sk, t) {
   doing.set(u, { sk, t });
   try { return await old(u, sk, t); } finally { doing.delete(u); }
@@ -489,9 +548,16 @@ wrap('damageSkill', (old) => async function (u, t, sk) {
   if (mine) doing.set(u, { sk, t });
   try { return await old(u, t, sk); } finally { if (mine) doing.delete(u); }
 });
+// Powder Shot goes off on someone else's turn: say what is being fired, and at whom.
+wrap('fireAim', (old) => async function (u) {
+  const { sk, target } = u.aimShot, t = unitBy(target);
+  doing.set(u, { sk, t: t?.hp > 0 ? t : null });
+  try { return await old(u); } finally { doing.delete(u); }
+});
 wrap('strikePose', (old) => async function (u, fresh = false, sk = null, quick = 1, tg = null) {
   const h = heroOf(u);
   if (!h) return old(u, fresh, sk, quick, tg);
+  if (tg) h.pickedT = now() + 1;                        // one of several, struck in turn: look at that one
   const sec = h.perform(current(u, sk), { fresh, quick, at: markOf(u, tg) });
   const art = sk && (WEAPON_STRIKES[`${u.id}:${sk.name}`] || (sk.id === 'attack' && WEAPON_STRIKES[u.id]));
   if (art?.shine && tg) graveShine(u, tg, sec * 1000 / art.hit, art.hit);
@@ -505,6 +571,7 @@ wrap('aimPose', (old) => async function (u, sk = null) {
 });
 wrap('castPose', (old) => async function (u, clip = false, sk = null) {
   const h = heroOf(u), s = current(u, sk);
+  if (h && s?.o?.aim && h.acts.powderaim) { h.faceTo(markOf(u)); h.play('powderaim'); return pause(.55 / pace()); }      // Powder Shot is only aimed now; it is fired turns later
   if (!h || !(clip || h.ownMove(s))) return old(u, clip, sk);     // a guard or a potion: the game's small hop
   await pause(h.perform(s, { at: markOf(u) }));
   if (h.move?.anim === 'throwawrench') await pause(h.throwAt(heroOf(markOf(u)), .3 / pace()));
@@ -523,7 +590,7 @@ for (const name of ['revUpFx', 'undercutStoop', 'discSawThrow', 'drillStab', 'do
   'bunkerSkill', 'burrowSkill', 'limbShearGrind', 'aimVolley'])
   wrap(name, (old) => function (u, ...rest) {
     const h = heroOf(u);
-    if (h && !(h.move === h.moveFor(current(u)) && now() < h.until)) h.perform(current(u), { at: markOf(u) });
+    if (h && !(name === 'playClip' && rest[0] === 'load') && !(h.move === h.moveFor(current(u)) && now() < h.until)) h.perform(current(u), { at: markOf(u) });
     return old(u, ...rest);
   });
 
