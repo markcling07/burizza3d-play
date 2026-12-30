@@ -45,6 +45,8 @@
   /* The turn bar sits right down at the screen's foot: it is only looked at, never pressed, so it needn't keep clear of the phone's home line.
      The 15px is for the tags that hang under a runner (SLOWED). What this frees goes to the field. */
   .battleGrid { padding-bottom: 15px; }
+  .speed { position: relative; z-index: 6; }                                     /* a tag over one of yours stays above the deck's shade... */
+  .tok.p:not(.acting) .st { top: -9px; }                                        /* ...and clear of the skill costs */
   /* With the log open the field is narrower: the skills keep a line to themselves, with the rest under them. */
   body[data-screen="battle"]:not(.logHidden) .deck { --room: calc(var(--fitW, 100vw) - min(38vw, 320px) - 40px - env(safe-area-inset-left) - env(safe-area-inset-right));
     --tile: clamp(34px, calc((var(--room) - 35px) / 8), 37px); }
@@ -87,3 +89,13 @@
   .saveDlg textarea { height: 44px; margin-bottom: 6px; }
   #selectScreen .tray > .saveFirst { order: -1; }
 }
+/* Champions' icons (portraits.js): a 3D portrait, lit from behind in the faction's colour */
+.face3d > img.art { position: absolute !important; inset: 0 !important; left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; max-width: none; object-fit: cover; border-radius: inherit; }
+.face3d { position: relative; background: radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--glow) 78%, #fff 22%), var(--glow) 34%, color-mix(in srgb, var(--glow) 34%, #0c0a14) 82%) !important; }
+.tok > .face3d { position: absolute; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), inset 0 -5px 8px rgba(8, 5, 16, .45); }
+.slot .mini.face3d { border-radius: 50%; overflow: hidden; }
+.wpic.face3d, .mini.face3d { border-radius: 10px; }
+.bmPic.face3d { border-radius: 50%; }
+/* In champion select the faces stand straight on the screen, without a plate: only a soft glow behind them, and the shoulders fade out. */
+#factionList .roster .pick .pic .face3d { position: absolute; box-shadow: none; background: radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--glow) 62%, transparent), color-mix(in srgb, var(--glow) 22%, transparent) 45%, transparent 70%) !important; }
+#factionList .roster .pick .pic .face3d > img { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
