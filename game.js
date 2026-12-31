@@ -12408,6 +12408,7 @@ const EXP_MARK = { start: ['⌂', 'm-start'], combat: ['●', 'm-fight'], treasu
                    rune: ['✦', 'm-rune'], boss: ['★', 'm-boss'], deadend: ['✕', 'm-dead'] };
 
 function expMapHTML() {
+  if (window.expPlanHTML) return window.expPlanHTML(expRun(), expState(), EXP_REENTRY_CAP);   // 3D COPY ONLY: the drawn floor plan (battle3d/expmap.js)
   const e = expRun(), s = expState(), ch = expChamber();
   const { pos, rowCount } = expMapLayout(e);
   const exits = ch.exits || [], held = !!s.pendingRune;

@@ -128,3 +128,44 @@
   .fieldCtrls { gap: 4px; }
   .fieldCtrls :is(#btn3d, .sideBtn, .soundBtn) { width: 38px; min-width: 0; padding-inline: 0; }
 }
+
+/* ---- the expedition map: a floor plan on parchment (expmap.js) ---- */
+.xmap { position: relative; margin: 8px 0 0; container-type: inline-size; border-radius: 6px; background: radial-gradient(circle at 30% 20%, #f1e3c0, #dcc697 70%, #c2a673); box-shadow: inset 0 0 26px #7a5a2c88, 0 2px 10px #0008; overflow: hidden; }
+.xmap.castle { background: radial-gradient(circle at 30% 20%, #edf1ee, #ccd6da 70%, #a5b6c0); box-shadow: inset 0 0 26px #3f5b7488, 0 2px 10px #0008; }
+.xmap.mine { background: radial-gradient(circle at 30% 20%, #efdcbd, #d5b48a 70%, #b3885c); }
+.xmap > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xmap .rock > *:not(.way), .xmap .rock .way { fill: none; stroke: url(#xhatch); stroke-width: 20; stroke-linejoin: round; }
+.xmap .rock .way { stroke-width: 32; }
+.xmap .way { fill: none; }
+.xmap .wall { fill: var(--ink); stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; } .xmap .wall .way { fill: none; stroke-width: 17; }
+.xmap .floor { fill: #e9d9b2; } .xmap.castle .floor { fill: #dfe7ea; } .xmap.mine .floor { fill: #e2c69c; }
+.xmap .floor .way { fill: none; stroke: #e9d9b2; stroke-width: 12; stroke-linecap: square; } .xmap.castle .floor .way { stroke: #dfe7ea; } .xmap.mine .floor .way { stroke: #e2c69c; }
+.xmap .lit { fill: #fff6d8; } .xmap .grid { fill: url(#xgrid); }
+.xmap .stuff { fill: none; stroke: var(--ink); stroke-width: 1.1; opacity: .5; }
+.xmap .stuff .gold { fill: #d9a02f; } .xmap .stuff .leaf { fill: #7fa0a8; } .xmap .stuff .wet { stroke: #2f7fae; stroke-width: 1.5; } .xmap .stuff .hot { stroke: #d2461a; stroke-width: 3; }
+.xmap .now { fill: #ffd76a66; stroke: #c07a10; stroke-width: 2.5; }
+.xmap .next { fill: #6fc06a40; stroke: #2f8a3c; stroke-width: 2.5; animation: xmapgo 1.5s ease-in-out infinite alternate; }
+.xmap .door { fill: #8a5a2e; stroke: var(--ink); stroke-width: .8; } .xmap .door.go { fill: #37a34a; }
+.xmap .steps { fill: none; stroke: #b3261e; stroke-width: 2.4; stroke-dasharray: 1 6; stroke-linecap: round; }
+@keyframes xmapgo { from { opacity: .55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .xmap .next { animation: none; } }
+.xroom { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4cqw; padding: 0; margin: 0; border: 0; background: none; color: #2a1c10; font: 700 clamp(8px, 2.75cqw, 13px)/1.05 inherit; font-family: inherit; }
+.xroom:disabled { opacity: 1; cursor: default; } .xroom.go { cursor: pointer; }
+.xroom.go:hover { background: #3aa64a2e; } .xroom.go:focus-visible { outline: 2px solid #1d6d2b; outline-offset: -2px; }
+.xname { max-width: 94%; padding: 0 .8cqw; text-align: center; text-wrap: balance; border-radius: 3px; background: #fff7e0c4; }
+.castle .xname { background: #f4f9fbcc; color: #16283a; } .xroom.go .xname { background: #2f8a3c; color: #fff; } .xroom.here .xname { background: #8a4d00; color: #fff; }
+.xmark { width: 5.6cqw; height: 5.6cqw; flex: none; overflow: visible; } .xroom.done .xmark { opacity: .75; }
+.xparty { display: flex; } .xparty img { width: 6.6cqw; height: 6.6cqw; border-radius: 50%; border: 1.5px solid #ffd76a; background: #2a2f45; margin: 0 -.7cqw; } .xparty img.down { filter: grayscale(1) brightness(.6); }
+.xboss { width: 9.4cqw; height: 9.4cqw; flex: none; margin: -1.4cqw 0 -.8cqw; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #c2201a); }
+.xmap svg .blade, .xkey .blade { stroke: #a3231a; stroke-width: 2.6; stroke-linecap: round; fill: none; } .xmap svg .hilt, .xkey .hilt { stroke: #5a3a1c; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.xmap svg .chest, .xkey .chest { fill: #c98a2a; stroke: #55330f; stroke-width: 1.4; } .xmap svg .chest.open { fill: #8d7a5e; } .xmap svg .lock, .xkey .lock { fill: #ffe9a8; stroke: #55330f; stroke-width: .8; }
+.xmap svg .rune, .xkey .rune { fill: #4d8fd0; stroke: #17395c; stroke-width: 1.3; } .xmap svg .cut, .xkey .cut { stroke: #fff; stroke-width: 1.4; fill: none; }
+.xmap svg .crown, .xkey .crown { fill: #c2281e; stroke: #4c0d08; stroke-width: 1.3; stroke-linejoin: round; } .xmap svg .arch, .xkey .arch { fill: #6b7486; stroke: #232a38; stroke-width: 1.4; }
+.xmap svg .cross, .xkey .cross { stroke: #6d6252; stroke-width: 3; stroke-linecap: round; fill: none; } .xmap svg .tick { stroke: #1f7a30; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.xkey { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 11px; margin-top: 7px; font-size: .7rem; color: var(--muted); }
+.xkey span { display: inline-flex; align-items: center; gap: 4px; } .xkey svg { width: 14px; height: 14px; padding: 1px; border-radius: 3px; background: #e9d9b2; overflow: visible; } .xkey i { width: 18px; border-top: 3px dotted #e0574d; }
+/* the map needs room: on a phone held upright its panel sits under the battlefield, sideways it takes more of the width */
+@media (max-width: 700px) and (orientation: portrait) {
+  .overlay.exproom:not(.casketopen) .card { position: fixed; left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-width: none; height: auto; max-height: min(74vh, 640px); overflow-y: auto; }
+}
+@media (max-height: 540px) and (orientation: landscape) { .overlay.exproom .card:has(.xmap) { width: calc(var(--aw, 0px) * .56); } }
