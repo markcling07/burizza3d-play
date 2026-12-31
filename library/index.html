@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Burizza champion library</title>
+<meta name="claude:search" content="A study library for the game Burizza: all 40 champions with full-length pictures, stats, skills, passives, costs, cooldowns and tips, plus every status effect, faction rule and shared skill. Browse by faction, search and filter the skills, or hide the descriptions to test yourself. A game wiki or codex, with no gameplay.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#18141d);--ink:light-dark(#1d1722,#f3eef5);--soft:light-dark(#5d5464,#b9afc0);--line:light-dark(#ddd6e0,#3a3342);--tint:light-dark(#f3eff5,#241e2b);--gold:#f2b84b;--f:#4b3a63}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Grenze Gotisch",Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:24px}
+p{margin:0;max-width:68ch}img{max-width:100%;height:auto;display:block}a{color:inherit}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:#1d1722;color:#fff;position:sticky;top:0;z-index:5}
+header .in{display:flex;align-items:center;gap:6px 24px;min-height:56px}
+header b{font:700 26px "Grenze Gotisch",Georgia,serif;color:var(--gold);flex:none}
+nav{display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:0 12px;line-height:56px;text-decoration:none;font-weight:700;color:#d9cfe0}
+nav a[aria-current]{color:#fff;box-shadow:inset 0 -4px var(--gold)}
+.top{padding-block:28px 20px;display:grid;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=search],select{height:46px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
+input[type=search]{flex:1 1 220px}select{flex:0 1 170px}
+.tog{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:700}
+.tog input{width:22px;height:22px;accent-color:var(--gold)}
+.mech{--f:#3f5468}.orc{--f:#7a3b1d}.human{--f:#27488f}.stone{--f:#2f6140}.tide{--f:#136a78}.crimson{--f:#7d1730}.undead{--f:#3c5348}.stray{--f:#4b3a63}
+.band{background:var(--f);color:#fff;padding-block:22px 0}
+.band .hd{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline}
+.line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}
+.line a{text-decoration:none;text-align:center;padding-bottom:16px;border-radius:12px 12px 0 0;line-height:1.2}
+.line a:hover{background:#ffffff24}
+.line img{width:100%;max-width:240px;margin:auto;aspect-ratio:1}
+.line strong{display:block;font-size:19px}.line span{font-size:15px;opacity:.88}
+.hero{background:var(--f);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 40px;align-items:center;padding-block:14px 26px}
+.hero .go{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px}
+.hero .go a{min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:none}.hero .go a:hover{text-decoration:underline}
+.hero .pic{width:100%;max-width:480px;margin:auto;aspect-ratio:1}
+.hero .bio{font-size:20px;margin-block:8px 16px}
+.stat{display:grid;grid-template-columns:62px minmax(0,1fr) 52px 60px;gap:4px 10px;align-items:center;font-variant-numeric:tabular-nums}
+.stat>*{line-height:1.35}.stat i{height:9px;border-radius:5px;background:#ffffff2e;overflow:hidden}.stat i::before{content:"";display:block;height:100%;width:var(--w);background:#fff;border-radius:5px}
+.stat .r{text-align:right}.stat .k{font-size:14px;opacity:.88}
+section.s{padding-block:30px 6px}section.s>h2{margin-bottom:6px}
+.sk{display:grid;grid-template-columns:60px minmax(0,1fr);gap:4px 16px;padding-block:18px;border-top:1px solid var(--line)}
+.ic{width:56px;height:56px;border-radius:10px;background:url(icons.webp) no-repeat;grid-row:span 4}
+.sk h3{font:800 21px/1.2 "Alegreya Sans","Segoe UI",sans-serif}
+.sk h3 small{font-size:15px;font-weight:700;color:var(--soft);margin-left:6px}
+.sig{background:light-dark(#fff3d6,#3a2d12)}.sig.sk{margin-inline:-14px;padding-inline:14px;border-radius:12px;border-top-color:transparent}
+.meta{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px;color:var(--soft);font-weight:500}
+.meta b{color:var(--ink)}
+.fx{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.fx button{border:0;border-radius:18px;min-height:36px;padding:2px 13px;font-size:15px;font-weight:700;cursor:pointer;background:light-dark(#ffe0dc,#54211f);color:light-dark(#7e1610,#ffd2cc)}
+.fx .good{background:light-dark(#d9efdc,#1f4229);color:light-dark(#14552a,#c5f2cf)}.fx .special{background:light-dark(#e4dcf5,#3b2f5c);color:light-dark(#43278a,#e0d4ff)}
+.fx button:hover{filter:brightness(.94)}
+.who{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.quiz .sk .hid{display:none}.quiz .sk .ask{display:inline-block}
+.ask{display:none;justify-self:start;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:8px;background:none;font-weight:700;cursor:pointer}
+.quiz .sk.open .hid{display:block}.quiz .sk.open .fx.hid{display:flex}.quiz .sk.open .ask{display:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;margin-top:12px}
+ul{margin:6px 0 0;padding-left:20px}li{margin-bottom:6px}
+.note{color:var(--soft);font-size:16px}
+.ef{padding-block:18px;border-top:1px solid var(--line);display:grid;gap:4px}
+.ef .t{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.wh a{font-weight:700}
+.fac{padding-block:26px}.fac .in{display:grid;gap:10px}.fac p{font-size:18px}.fac a{font-weight:700}
+dialog{border:0;border-radius:16px;padding:22px;width:min(560px,calc(100vw - 32px));max-height:82vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}dialog .ef{border:0;padding:0}
+dialog form{margin-top:16px}dialog form button{min-height:44px;padding:0 20px;border:0;border-radius:8px;background:#1d1722;color:#fff;font-weight:700;cursor:pointer}
+footer{padding-block:34px;color:var(--soft);font-size:15px}
+@media(max-width:700px){
+ header .in{flex-wrap:wrap;padding-top:8px}nav{width:100%}nav a{line-height:44px;padding:0 10px}nav a:first-child{padding-left:0}
+ html{scroll-padding-top:100px}select{flex:1 1 140px}
+ .line{display:flex;flex-wrap:wrap;justify-content:center;gap:0}.line a{width:33.33%;padding-bottom:12px}
+ .hero .in{grid-template-columns:minmax(0,1fr)}.hero .pic{max-width:300px}
+ .sk{grid-template-columns:48px minmax(0,1fr);gap:4px 12px}.ic{width:44px;height:44px}
+}
+</style></head><body>
+<header><div class="in"><b>Burizza</b><nav aria-label="Library"><a href="#champions">Champions</a><a href="#skills">All skills</a><a href="#effects">Effects</a><a href="#factions">Factions</a><a href="#shared">Shared</a></nav></div></header>
+<main id="main"><div class="in top"><h1>Champion library</h1><p>Opening the library…</p></div></main>
+<footer><div class="in"><p>Taken from the 3D version of Burizza on 31 December 2026. Costs are what the game really charges.</p></div></footer>
+<dialog id="dlg" aria-label="Effect"></dialog>
+<script>
+{
+const $=(q)=>document.querySelector(q),esc=(t)=>String(t??'').replace(/[&<>"']/g,(c)=>`&#${c.charCodeAt(0)};`);
+const ROLE={melee:'Melee',ranged:'Ranged',support:'Support'},ORDER=['human','orc','mech','stone','tide','crimson','undead','stray'];
+const TGT={enemy:'One enemy',allEnemies:'All enemies',self:'Self',ally:'One ally',allAllies:'All allies',deadAlly:'A fallen ally'};
+const TYPES={attack:'Attack',magic:'Magic attack',heal:'Heal',buff:'Buff',debuff:'Debuff',summon:'Summon',special:'Special'};
+const typeOf=(s)=>s.k==='damage'?(s.magic?'magic':'attack'):s.k==='heal'?'heal':s.k==='summon'?'summon':s.k==='buff'?(s.t==='enemy'||s.t==='allEnemies'?'debuff':'buff'):'special';
+const FILT={name:'',role:'',q:'',fac:'',srole:'',type:'',tgt:'',eff:'',eq:'',egrp:''};let quiz=false,D,ALL,byId;
+try{quiz=localStorage.getItem('quiz')==='1'}catch{}
+const hot=window.claude?.hot,keep=()=>hot?.snapshot?.(()=>({FILT}));
+const icon=(s)=>{const i=D.icons.indexOf(s.i),n=innerWidth>700?56:44;return `<span class="ic" aria-hidden="true" style="background-size:${21*n}px auto;background-position:${-(i%21)*n}px ${-Math.floor(i/21)*n}px"></span>`};
+const fxName=(k)=>D.fx[k]?.n||k;
+const chips=(s)=>{const l=(s.fx||[]).filter((k)=>D.fx[k.replace('*','')]);return l.length?`<div class="fx hid">${l.map((k)=>{const id=k.replace('*','');return `<button type="button" class="${D.fx[id].g}" data-fx="${id}">${esc(fxName(id))}${k.endsWith('*')?' (on self)':''}</button>`}).join('')}</div>`:''};
+const cost=(s)=>s.mp?`${s.mp} MP`:s.hp?`${s.hp}% of current HP`:s.heat>0?`Builds ${s.heat} Heat`:s.heat<0?`Vents ${-s.heat} Heat`:'';
+const meta=(s,extra='')=>s.k?`<div class="meta">${extra}<span><b>${TYPES[typeOf(s)]}</b></span><span>${TGT[s.t]||''}</span>${cost(s)?`<span>${cost(s)}</span>`:''}<span>${s.cd?`Cooldown ${s.cd} turn${s.cd>1?'s':''}`:'No cooldown'}</span></div>`:extra?`<div class="meta">${extra}</div>`:'';
+const card=(s,tag='',extra='')=>`<article class="sk${s.sig?' sig':''}">${icon(s)}<h3>${esc(s.n)}${s.sig?'<small>★ Ultimate</small>':''}${tag?`<small>${tag}</small>`:''}</h3>${meta(s,extra)}<div class="hid"><p>${esc(s.d)}</p>${s.sum?`<p class="note"><b>${esc(s.sum.n)}:</b> ${esc(s.sum.d)}</p>`:''}</div>${chips(s)}<button type="button" class="ask">Show what it does</button></article>`;
+const quizBox=()=>`<label class="tog"><input type="checkbox" id="quiz"${quiz?' checked':''}>Test myself: hide what skills do</label>`;
+const opt=(v,l,cur)=>`<option value="${v}"${v===cur?' selected':''}>${esc(l)}</option>`,sel=(id,label,rows)=>`<select id="${id}" aria-label="${label}">${opt('',label,FILT[id])}${rows.map(([v,l])=>opt(v,l,FILT[id])).join('')}</select>`;
+const facs=()=>ORDER.map((f)=>[f,D.fac[f].n]);
+
+function champions(){
+  return `<div class="in top"><h1>Champion library</h1><div class="bar"><input type="search" id="name" placeholder="Find a champion" aria-label="Find a champion" value="${esc(FILT.name)}">${sel('role','Every role',Object.entries(ROLE))}</div></div><div id="list"></div>`;
+}
+function championList(){
+  const q=FILT.name.toLowerCase(),ok=D.champs.filter((c)=>(!FILT.role||c.r===FILT.role)&&c.n.toLowerCase().includes(q));
+  return ORDER.map((f)=>{const l=ok.filter((c)=>c.f===f);return l.length?`<section class="band ${f}"><div class="in"><div class="hd"><h2>${esc(D.fac[f].n)}</h2><span>${esc(D.fac[f].m)}</span></div><div class="line">${l.map((c)=>`<a href="#${c.id}"><img src="figures/${c.id}.webp" alt="" width="240" height="240" loading="lazy"><strong>${esc(c.s)}</strong><span>${ROLE[c.r]}</span></a>`).join('')}</div></div></section>`:''}).join('')||'<div class="in"><p>No champion matches. Try a shorter name or another role.</p></div>';
+}
+function champion(c){
+  const line=ORDER.flatMap((f)=>D.champs.filter((x)=>x.f===f)),i=line.indexOf(c),pv=line[(i+line.length-1)%line.length],nx=line[(i+1)%line.length];
+  const names=['HP','MP','Attack','Defense','Agility','Crit','Dodge'],best=names.map((_,k)=>Math.max(...D.champs.map((x)=>x.l30[k])));
+  const st=names.map((n,k)=>k===1&&!c.l30[1]?'':`<span>${n}</span><i style="--w:${best[k]?c.l30[k]/best[k]*100:0}%"></i><span class="r">${c.l1[k]}${k>4?'%':''}</span><span class="r"><b>${c.l30[k]}${k>4?'%':''}</b></span>`).join('');
+  const bold=(t)=>esc(t).replace(/&#60;(\/?)b&#62;/g,'<$1b>'),rule=(l)=>`<ul>${l.map(([f,w])=>`<li><b>${esc(D.fac[f].n)}.</b> ${esc(w)}</li>`).join('')}</ul>`;
+  const six=c.ids.length>6;
+  return `<div class="hero ${c.f}"><div class="in"><div class="go"><a href="#${pv.id}">← ${esc(pv.s)}</a><a href="#${nx.id}">${esc(nx.s)} →</a></div><img class="pic" src="figures/${c.id}.webp" alt="${esc(c.n)}" width="480" height="480">
+  <div><h1>${esc(c.n)}</h1><p>${ROLE[c.r]}, ${esc(D.fac[c.f].n)}${c.race?` (${c.race})`:''}</p><p class="bio">${esc(c.b)}</p>
+  <div class="stat"><span class="k">Stats</span><span class="k">Bar: level 30, no gear, against the best champion</span><span class="k r">Lv 1</span><span class="k r">Lv 30</span>${st}</div></div></div></div>
+  <div class="in"><section class="s"><div class="bar">${quizBox()}</div>
+  ${c.nat?`<h2>Nature: ${esc(c.nat.n)}</h2><p>${esc(c.nat.d)}</p>`:''}</section>
+  <section class="s"><h2>Skills</h2><p class="note">${six?`${c.ids.length} skills to choose from, 6 fit in battle. `:''}The ★ ultimate can be used from turn ${D.ultTurn}. A “Rev” is one turn taken by anyone on the field.</p>${c.act.map((s,k)=>card(s,six&&!c.rec.act.includes(c.ids[k])?'Not in the game’s own pick of 6':'')).join('')}</section>
+  <section class="s"><h2>Passives</h2><p class="note">Two passives fit in battle, from these or the <a href="#shared">shared ones</a>.</p>${c.pas.map((s)=>card(s)).join('')}</section>
+  <section class="s"><h2>How to play ${esc(c.s)}</h2><div class="two">${c.combo.length?`<div><h3>Try this</h3><ul>${c.combo.map((x)=>`<li>${bold(x)}</li>`).join('')}</ul></div>`:''}<div><h3>Good allies</h3>${rule(c.ally)}</div><div><h3>Watch out for</h3>${rule(c.threat)}</div><div><h3>${esc(D.fac[c.f].m)}</h3><p style="margin-top:6px">${esc(D.fac[c.f].d)}</p></div></div></section></div>`;
+}
+function skills(){
+  const used=Object.keys(D.fx).filter((k)=>ALL.some(({s})=>s.fx.some((x)=>x.replace('*','')===k))).map((k)=>[k,fxName(k)]).sort((a,b)=>a[1].localeCompare(b[1]));
+  return `<div class="in top"><h1>All skills</h1><div class="bar"><input type="search" id="q" placeholder="Search names and descriptions" aria-label="Search skills" value="${esc(FILT.q)}">${sel('fac','Every faction',facs())}${sel('srole','Every role',Object.entries(ROLE))}${sel('type','Every type',[...Object.entries(TYPES),['ult','★ Ultimates'],['passive','Passives']])}${sel('tgt','Every target',Object.entries(TGT))}${sel('eff','Every effect',used)}</div><div class="bar">${quizBox()}<button type="button" class="ask" id="clear" style="display:inline-block">Clear filters</button></div></div><div class="in" id="list"></div>`;
+}
+function skillList(){
+  const w=FILT.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const l=ALL.filter(({s,c})=>(!FILT.fac||c.f===FILT.fac)&&(!FILT.srole||c.r===FILT.srole)&&(!FILT.type||(FILT.type==='ult'?s.sig:FILT.type==='passive'?!s.k:s.k&&typeOf(s)===FILT.type))&&(!FILT.tgt||s.t===FILT.tgt)&&(!FILT.eff||s.fx.some((x)=>x.replace('*','')===FILT.eff))&&w.every((x)=>`${s.n} ${s.d} ${c.n}`.toLowerCase().includes(x)));
+  return `<p class="note" style="padding-bottom:10px" role="status">${l.length} of ${ALL.length}</p>`+(l.map(({s,c})=>card(s,s.k?'':'Passive',`<span class="who"><a href="#${c.id}">${esc(c.s)}</a></span>`)).join('')||'<p>Nothing matches. Clear a filter and try again.</p>');
+}
+const who=(id)=>{const m=new Map();for(const {s,c} of ALL)if(s.fx.some((x)=>x.replace('*','')===id))m.set(c,[...(m.get(c)||[]),s.n+(s.fx.includes(id+'*')?' (on self)':'')]);return [...m]};
+const effect=(id)=>{const e=D.fx[id],l=who(id),v=ALL.filter(({s})=>(s.vs||[]).includes(id)),im=ALL.filter(({s})=>(s.im||[]).includes(id)),ln=(l)=>l.map(({s,c})=>`<a href="#${c.id}">${esc(c.s)}</a> (${esc(s.n)})`).join(', ');
+  return `<article class="ef"><div class="t"><h3>${esc(e.n)}</h3><span class="note">${{good:'Buff',bad:'Debuff',special:'Special'}[e.g]}</span></div><p>${esc(e.d)}</p>${e.t.length?`<ul>${e.t.map((t)=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${l.length?`<p class="wh">Who has it: ${l.map(([c,n])=>`<a href="#${c.id}">${esc(c.s)}</a> (${esc(n.join(', '))})`).join(', ')}</p>`:''}${v.length?`<p class="wh">Hits harder against it: ${ln(v)}</p>`:''}${im.length?`<p class="wh">Immune: ${ln(im)}</p>`:''}</article>`};
+function effects(){return `<div class="in top"><h1>Effects</h1><p>What every buff, debuff and special state does. A turn means the affected fighter’s own turn unless it says “on the field”.</p><div class="bar"><input type="search" id="eq" placeholder="Search effects" aria-label="Search effects" value="${esc(FILT.eq)}">${sel('egrp','Every kind',[['good','Buffs'],['bad','Debuffs'],['special','Special']])}</div></div><div class="in" id="list"></div>`}
+function effectList(){const q=FILT.eq.toLowerCase();return Object.keys(D.fx).filter((k)=>(!FILT.egrp||D.fx[k].g===FILT.egrp)&&`${k} ${D.fx[k].n} ${D.fx[k].d} ${D.fx[k].t.join(' ')}`.toLowerCase().includes(q)).sort((a,b)=>fxName(a).localeCompare(fxName(b))).map(effect).join('')||'<p>No effect matches that.</p>'}
+function factions(){return `<div class="in top"><h1>Factions</h1><p>Every champion follows their faction’s rule in battle.</p></div>`+ORDER.map((f)=>`<section class="band fac ${f}"><div class="in"><h2>${esc(D.fac[f].n)}</h2><h3>${esc(D.fac[f].m)}</h3><p>${esc(D.fac[f].d)}</p><p>Mana pool: ${esc(D.fac[f].pool)}</p><p>${D.champs.filter((c)=>c.f===f).map((c)=>`<a href="#${c.id}">${esc(c.s)}</a>`).join(', ')}</p></div></section>`).join('')}
+function shared(){const dr=(s)=>`${s.drills} drills, ${s.drills*s.fee} gold`;return `<div class="in top"><h1>Shared skills</h1><p>Any champion you play can learn these at the Training Yard, then bring them in place of their own.</p>${quizBox()}</div><div class="in"><section class="s"><h2>Always available</h2>${card({n:'Attack',d:`${D.attack} Free, and restores ${D.mana.attackGain} MP.`,i:'attack',fx:[]})}${card({n:'Guard',d:`${D.guard} Free, and restores ${D.mana.guardGain} MP. Champions who run on Heat vent 50 Heat instead.`,i:'guard',fx:['guard']})}</section><section class="s"><h2>Skills to learn</h2>${D.neu.map((s)=>card(s,dr(s))).join('')}</section><section class="s"><h2>Passives to learn</h2>${D.gen.map((s)=>card(s,dr(s))).join('')}</section></div>`}
+
+const VIEW={champions:[champions,championList],skills:[skills,skillList],effects:[effects,effectList],factions:[factions],shared:[shared]};let cur='';
+function fill(){const v=VIEW[cur];if(v?.[1])$('#list').innerHTML=v[1]()}
+function show(){
+  const h=location.hash.slice(1),c=byId[h];cur=VIEW[h]?h:c?h:'champions';$('#dlg').open&&$('#dlg').close();
+  $('#main').className=quiz?'quiz':'';$('#main').innerHTML=c?champion(c):VIEW[cur][0]();fill();
+  document.querySelectorAll('nav a').forEach((a)=>{const on=a.hash.slice(1)===(c?'champions':cur);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0);
+}
+addEventListener('hashchange',show);
+$('#main').addEventListener('input',(e)=>{const t=e.target;if(t.id==='quiz'){quiz=t.checked;$('#main').classList.toggle('quiz',quiz);document.querySelectorAll('.sk.open').forEach((x)=>x.classList.remove('open'));try{localStorage.setItem('quiz',quiz?'1':'0')}catch{}}else if(t.id in FILT){FILT[t.id]=t.value;fill();keep()}});
+document.addEventListener('click',(e)=>{const f=e.target.closest('[data-fx]');if(f){$('#dlg').innerHTML=`${effect(f.dataset.fx)}<form method="dialog"><button>Close</button></form>`;$('#dlg').showModal();$('#dlg').scrollTop=0;return}
+  if(e.target.id==='clear'){for(const k of ['q','fac','srole','type','tgt','eff'])FILT[k]='';show();keep();return}
+  if(e.target.closest('.ask'))e.target.closest('.sk').classList.add('open');
+  if(e.target.id==='dlg'||e.target.closest('#dlg a'))$('#dlg').close()});
+matchMedia('(max-width:700px)').addEventListener('change',()=>D&&show());
+const start=async(d)=>{Object.assign(FILT,d?.FILT||{});try{D=await(await fetch('library.json')).json()}catch{$('#main').innerHTML='<div class="in top"><h1>Champion library</h1><p>The champion data did not load. Reload the page to try again.</p></div>';return}
+  byId=Object.fromEntries(D.champs.map((c)=>[c.id,c]));ALL=ORDER.flatMap((f)=>D.champs.filter((c)=>c.f===f)).flatMap((c)=>[...c.act,...c.pas].map((s)=>({s,c})));show()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
