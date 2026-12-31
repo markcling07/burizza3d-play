@@ -2387,6 +2387,15 @@ const SUMMONS = {
     stats: (o) => ({ maxHp: Math.round(o.maxHp * 0.25), atk: Math.round(o.atk * 0.8), def: o.def, agi: 9, crit: 0.05, dodge: 0 }),
     skills: [{ ...ATTACK, name: 'Grasp', desc: 'Deals 100% ATK damage.' }],
   },
+  // 3D COPY ONLY: raised by Queen Isaura (the Frozen Court). The Drowned Dead's body and numbers, her own name for it.
+  courtdead: {
+    name: 'Fallen Courtier', role: 'melee', life: 300, art: 'risen',
+    desc: 'A servant of the frozen court, called back to work. It lies down again after 3 rounds.',
+    look: { body: 'skeleton', main: '#cfe0ee', trim: '#3c5470' },
+    leave: (u) => `${u.name} bows, and falls to frost.`,
+    stats: (o) => ({ maxHp: Math.round(o.maxHp * 0.25), atk: Math.round(o.atk * 0.8), def: o.def, agi: 9, crit: 0.05, dodge: 0 }),
+    skills: [{ ...ATTACK, name: 'Grasp', desc: 'Deals 100% ATK damage.' }],
+  },
   // Cadris's Shambling Rise. One hit point, one swing the moment it stands (strikesOnSpawn), and
   // one more if it somehow lives to take a turn of its own — then it comes apart. `life` is short
   // on purpose: long enough for that single turn at Agility 16, too short for a second.
@@ -4141,6 +4150,19 @@ const MONSTERS = {
     telegraph: { every: 3, name: 'Necrotic Nova', warn: 'lifts his blade, and the torches gutter out…',
                  skill: D('Necrotic Nova', '120% to all enemies. Sunders their armor.', 0, 1.2, { aoe: true, noDodge: true, fx: [['sunder', 3]] }) },
   },
+  // 3D COPY ONLY: the Frozen Court's boss (see EXPEDITIONS, frozencourt).
+  frostqueen: {
+    name: 'Queen Isaura', role: 'ranged', xp: 420, boss: true,
+    lore: 'The Winter Bride. Her king bought eternal life with an endless winter, and never once asked who would be made of it.',
+    mods: { hp: 5.0, atk: 1.1, def: 1.25, agi: 0.95 },
+    look: { body: 'vampire', main: '#cfe4f2', cape: '#5f86ab', trim: '#eaf7ff', skin: '#c4d6e6', hair: '#f2f8ff', weapon: 'staff', orb: '#9fe0ff' },
+    skills: [{ ...ATTACK, name: 'Frost Touch', desc: 'Deals 100% ATK damage.' },
+             D('Ice Lance', '140% hit that never misses. Slows the target.', 2, 1.4, { magic: true, noDodge: true, fx: [['slow', 1]] }),
+             B("Winter's Veil", 'Wraps herself in ice: shielded for 2 turns.', 5, 'self', [['shield', 2]]),
+             S('Call the Court', 'Raises a fallen servant to fight for the crown.', 5, 'courtdead')],
+    telegraph: { every: 3, name: 'The Long Night', warn: 'spreads her arms, and every candle in the hall burns blue…',
+                 skill: D('The Long Night', '115% to all enemies. Slows them.', 0, 1.15, { magic: true, aoe: true, noDodge: true, fx: [['slow', 1]] }) },
+  },
   covenmatron: {
     name: 'Grandmother Yaglin', role: 'ranged', xp: 460, boss: true,
     lore: 'The oldest of the hollow\'s witches. Every younger crone was, once, somebody she caught.',
@@ -4608,6 +4630,30 @@ const EXPEDITIONS = [
       ambush: { type: 'combat',   name: 'The Slag Run',       pack: ['emberimp', 'magmaslime', 'rustgolem'], exits: ['lair2'] },
       lair2:  { type: 'boss',     name: 'The Smelter Floor',  exits: ['lair3'] },
       lair3:  { type: 'boss',     name: 'The Deep Furnace',   exits: [] },
+    },
+  },
+  /* 3D COPY ONLY: the third environment. Unlike the first two, BOTH roads out of the courtyard hold a
+     fight: the left one pays first (the armoury) and is lighter, the right one keeps the second minor
+     boss and its loot. firstClear / clearStone pay the warband for finishing (see expClearPrize). */
+  { id: 'frozencourt', name: 'The Frozen Court', env: 'castle', look: 'castle', minLv: 16, scale: 1.0,
+    mapPrice: 380, firstClear: 'wintercrown', clearStone: 1,
+    blurb: 'Behind the Dread King\'s hall lies the half of Direhold he sealed. His queen is still in it, and so is the winter he paid with.',
+    entry: 'start',
+    boss: 'frostqueen', bossAdds: ['deadknight', 'banshee'], bossStart: 'lair1', bossDest: { 1: 'lair2', 2: 'lair3' },
+    chambers: {
+      start: { type: 'start',    name: 'The Gatehouse',        exits: ['c1'] },
+      c1:    { type: 'combat',   name: 'The Frozen Courtyard', pack: ['deadknight', 'gargoyle', 'phantom'], minorBoss: { id: 'deadknight', name: 'The Gate Captain' }, exits: ['c2', 'c3'] },
+      c2:    { type: 'treasure', name: 'The Armoury',          chest: { gold: 110, items: 1 }, exits: ['c5'] },
+      c5:    { type: 'combat',   name: 'The Barracks',         pack: ['deadknight', 'phantom', 'deadknight'], exits: ['c4'] },
+      c3:    { type: 'combat',   name: 'The Chapel of Bells',  pack: ['necromancer', 'banshee', 'deadknight', 'phantom'], minorBoss: { id: 'necromancer', name: 'The Court Physician' }, exits: ['c4'] },
+      c4:    { type: 'combat',   name: 'The Throne Stair',     pack: ['gargoyle', 'deadknight', 'necromancer'], exits: ['dead1', 'rune1'] },
+      dead1: { type: 'deadend',  name: 'The Fallen Tower',     exits: [] },
+      rune1: { type: 'rune',     name: "The Queen's Library",  exits: ['lair1'] },
+      lair1:  { type: 'boss',     name: 'The Great Hall',       exits: ['vault', 'lair2'] },
+      vault:  { type: 'treasure', name: 'The Royal Treasury',   chest: { gold: 200, items: 2 }, exits: ['ambush', 'lair2'] },
+      ambush: { type: 'combat',   name: 'The Crypt of Kings',   pack: ['deadknight', 'gargoyle', 'banshee'], exits: ['lair2'] },
+      lair2:  { type: 'boss',     name: 'The Winter Garden',    exits: ['lair3'] },
+      lair3:  { type: 'boss',     name: 'The Frozen Throne',    exits: [] },
     },
   },
 ];
@@ -8903,7 +8949,7 @@ function summonUnit(owner, kind) {
   const st = def.stats(owner);
   state.summonSeq = (state.summonSeq || 0) + 1;
   const u = {
-    uid: `${owner.uid}s${state.summonSeq}`, id: kind, art: def.copy ? owner.id : kind,
+    uid: `${owner.uid}s${state.summonSeq}`, id: kind, art: def.copy ? owner.id : def.art || kind,
     side: owner.side, summon: true, owner: owner.uid,
     name: def.copyName ? def.copyName(owner) : def.copy ? `Ink ${owner.name}` : def.name,
     level: owner.level, faction: owner.faction, race: null, role: def.role, floats: !!def.floats, inert: !!def.inert,
@@ -11861,6 +11907,7 @@ async function expResolveCombat(won) {
       s.boss.slain = true; s.done = true;
       profile.expeditions = profile.expeditions || {};
       const rec = (profile.expeditions[e.id] = profile.expeditions[e.id] || { clears: 0 });
+      s.prize = expClearPrize(e, rec.clears === 0);   // 3D COPY ONLY
       rec.clears++;
       profile.stats.clears++;
       const next = Math.min(EXP_DEPTH_CAP, rec.clears);
@@ -11889,6 +11936,15 @@ async function expResolveCombat(won) {
 
 // §6.1 minor-boss drops. First: a casket of 3 runes, opened in the decision window that follows.
 // Second: ordinary loot. Minor-boss loot otherwise follows the expedition reward rules (#9 unresolved).
+// 3D COPY ONLY: what finishing pays on top of the gold: a trinket the first time, a loose stone every time after.
+// Only expeditions that name a prize give one, so the first two are exactly as they were.
+function expClearPrize(e, first) {
+  let got = '';
+  if (first && e.firstClear) { profile.stash.trinkets[e.firstClear] = (profile.stash.trinkets[e.firstClear] || 0) + 1; got = TRINKETS[e.firstClear].name; }
+  else if (!first && e.clearStone) { const id = rollStone(e.clearStone); addStone(id); got = stoneName(id); }
+  if (got) log(`${MONSTERS[e.boss].name} leaves something behind: ${got}.`, 'sys');
+  return got;
+}
 function expMinorDrop(n) {
   const s = expState();
   if (n === 1) {
@@ -12396,7 +12452,7 @@ function expEndOverlay(outcome) {
     // The clear was banked in expResolveCombat, so expDepth already reads the NEW depth.
     const d = expDepth(e.id);
     kick = `Expedition complete · ${e.name}`; title = `${MONSTERS[e.boss].name} falls`;
-    body = `<p>The vault is cleared end to end.</p><p>${total}</p>
+    body = `<p>The vault is cleared end to end.</p><p>${total}</p>${s.prize ? `<p>Prize: <b>${s.prize}</b>, sent to your stash.</p>` : ''}
       <p>${d >= EXP_DEPTH_CAP ? `${e.name} can learn nothing more. It will meet you at <b>Descent ${EXP_DEPTH_CAP}</b> every time from here.`
         : `${e.name} has taken your measure. Come back and it will be waiting at <b>Descent ${d}</b> — heavier monsters, and bosses heavier still.`}</p>`;
   }
@@ -12619,7 +12675,7 @@ const MATS = {
 };
 const MAT_KEYS = Object.keys(MATS);
 // Which material a monster leaves, read from its id and name; anything unrecognised drops hide.
-const MAT_FROM = [['bone', /bone|crypt|wraith|phantom|banshee|knight|necro|mourn|king|abbot|grave|crone|ghoul/],
+const MAT_FROM = [['bone', /bone|frostqueen|crypt|wraith|phantom|banshee|knight|necro|mourn|king|abbot|grave|crone|ghoul/],
   ['ore', /golem|clock|iron|gargoyle|stone|rust|foreman/], ['spore', /glowcap|spore|coven|matron|spider|fung|grotto/],
   ['hide', /bat|crawler|troll|hound|beast|boar|wolf/], ['ember', /magma|ember|ash|cinder|drake|wyrm|imp/]];
 const matOf = (id) => { const n = `${id} ${MONSTERS[id]?.name || ''}`.toLowerCase(); return MAT_FROM.find(([, re]) => re.test(n))?.[0] || 'hide'; };
@@ -13120,10 +13176,12 @@ const TRINKETS = {
   phantomlocket:{ name: 'Phantom Locket', price: 240, mana: true, bonus: { mpRegen: 3, hpRegen: 3 }, desc: '+3 MP and +3 HP at the start of every turn.' },
   crownshard:  { name: 'Crown Shard', price: 300, bonus: { atkPct: 0.08 }, desc: '+8% Attack.' },
   hagthorn:    { name: "Hag's Thorn", price: 340, bonus: { hpPct: 0.1 }, desc: '+10% max HP.' },
+  wintercrown: { name: 'Winter Crown', price: 380, bonus: { atkPct: 0.06, hpPct: 0.06 }, desc: '+6% Attack and +6% max HP. It never quite warms.' },   // 3D COPY ONLY
   signet:      { name: 'Harrowgate Signet', price: 260, bonus: { atkPct: 0.05, crit: 0.04 }, desc: '+5% Attack and +4% crit. The house seal still opens doors.' },
 };
 const TRINKET_KEYS = Object.keys(TRINKETS);
 const TRINKET_ICON = {
+  wintercrown: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25L4 11l5.5 6L12 6l4 9 4-12 1.5 12L28 9l-1 16z" fill="#a6e0ff" stroke="#f4fbff" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 6l1 14M20 3l-1 17M9.5 17l.5 5M26 13l-2 8" stroke="#5fa8d6" stroke-width=".9" fill="none"/><rect x="4.5" y="22.5" width="23" height="5" rx="1.5" fill="#aebfce" stroke="#5b7f9f" stroke-width="1.1"/><path d="M16 22l2.4 3-2.4 3-2.4-3z" fill="#3f8fd0" stroke="#dff3ff" stroke-width=".8"/></svg>',
   signet: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="19" r="8.5" fill="none" stroke="#d9b44a" stroke-width="3"/><rect x="10.5" y="5" width="11" height="9" rx="2" fill="#b0892f" stroke="#6e4a14" stroke-width="1.2"/><path d="M13 9.5h6M16 7v5" stroke="#5a3a10" stroke-width="1.4"/><path d="M12 6l2 1.6M20 6l-2 1.6" stroke="#ffe9a8" stroke-width="1" opacity=".8"/></svg>',
   sapphire: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4Q16 17 25 4" stroke="#d9b44a" stroke-width="1.6" fill="none"/><path d="M16 13l6 7-6 9-6-9z" fill="#5b97e6" stroke="#e9f8ff" stroke-width="1.2" stroke-linejoin="round"/><path d="M12.5 19.5l3.5-3.5 3.5 3.5" stroke="#bfe0ff" stroke-width="1" fill="none"/></svg>',
   moonstone: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="8" fill="#bfefff" opacity=".25"/><circle cx="16" cy="21" r="7.5" fill="none" stroke="#c9d1de" stroke-width="3"/><ellipse cx="16" cy="11" rx="5" ry="4.5" fill="#eef3ff" stroke="#9aa3b5" stroke-width="1.2"/><ellipse cx="14.5" cy="10" rx="1.6" ry="1.2" fill="#fff"/></svg>',
@@ -15673,6 +15731,7 @@ const PLACE_BODY = {
         <h3>${e.name} <span class="role support">New</span></h3><p>${e.blurb}</p>
         <small>Level ${e.minLv}+ · ${EXP_ENVIRONMENTS[e.env]} · branching chambers, then <b>${MONSTERS[e.boss].name}</b></small>
         <small class="cond">🗺️ <b>Expedition</b> — forked chambers, a 45-second decision timer, and only one re-entry per chamber.</small>
+        ${e.firstClear ? `<small class="reward">${d ? 'Each clear: a random gem' : `First clear: a ${TRINKETS[e.firstClear].name}`}</small>` : ''}
         ${descent}
         <button class="btn${open ? ' primary' : ''}" type="button" data-k="expedition:${e.id}"${open ? '' : ' disabled'}>${open ? 'Set out' : `Unlocks at level ${e.minLv}`}</button>
       </div>`;

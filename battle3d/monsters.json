@@ -1319,5 +1319,47 @@
     ]
    }
   }
+ },
+ "frostqueen": {
+  "id": "frostqueen",
+  "tall": 1.081,
+  "stands": 5,
+  "moves": {
+   "attack": {
+    "name": "Frost Touch",
+    "anim": "attack",
+    "at": [
+     16
+    ]
+   },
+   "icelance": {
+    "name": "Ice Lance",
+    "anim": "heavy",
+    "at": [
+     16
+    ]
+   },
+   "wintersveil": {
+    "name": "Winter's Veil",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "callthecourt": {
+    "name": "Call the Court",
+    "anim": "cast",
+    "at": [
+     16
+    ]
+   },
+   "thelongnight": {
+    "name": "The Long Night",
+    "anim": "grand",
+    "at": [
+     28
+    ]
+   }
+  }
  }
 }

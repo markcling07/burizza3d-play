@@ -83,6 +83,8 @@ export const KINDS = {
   axe: { make: () => all(put(slab(.12, 1.9, .12), solid('#8a5a32')), put(geo('axehead', () => new THREE.CylinderGeometry(.62, .3, .12, 3).rotateX(Math.PI / 2).rotateY(Math.PI / 2)), metal('#c9d1de'), 0, .72, .32)) },
   caltrop: { make: () => all([[0, 1, 0], [.94, -.33, 0], [-.47, -.33, .82], [-.47, -.33, -.82]].map(([x, y, z]) => { const c = put(geo('spike', () => new THREE.ConeGeometry(.1, .6, 5).translate(0, .3, 0)), metal('#9aa3b5')); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(x, y, z)); return c; })) },
   shard: { make: () => all(stretch(put(geo('ice', () => new THREE.OctahedronGeometry(.42)), keep('ice', () => new THREE.MeshLambertMaterial({ color: '#aee4f5', emissive: '#4fa8c8', emissiveIntensity: .6, flatShading: true }))), .75, .75, 2.4), halo('#aee4f5', 2.6, .5)), trail: ['#d8f6ff', .38, .4, true], lamp: '#8adcff' },
+  icelance: { make: () => all(...[[0, 0, 1], [.2, .12, .5], [-.17, -.14, .55]].map(([x, y, k]) => stretch(put(geo('lanceice', () => new THREE.OctahedronGeometry(.5).scale(.42, .42, 3.4)), keep('lanceice', () => new THREE.MeshLambertMaterial({ color: '#c4ecff', emissive: '#3f9fd8', emissiveIntensity: .7, flatShading: true })), x, y, (k - 1) * 1.1), k, k, k)), streak('#dff6ff', .16, 4.4, .5), halo('#8fd8ff', 1.7, .55)), trail: ['#bfeaff', .4, .32, true], lamp: '#8fd8ff' },
+  frostmote: { make: () => all(...[0, 1, 2].map((i) => { const b = put(slab(1.15, .1, .1), bright('#e8f9ff')); b.rotation.z = i * Math.PI / 3; return b; }), put(ball(.2, 1), bright('#ffffff')), halo('#8fd8ff', 1.8, .8)), trail: ['#bfeaff', .34, .4, true], lamp: '#8fd8ff' },
   // gunpowder and steel
   bullet: { make: () => all(round('#ffe9a8', '#fff6d8', .12, .4), streak('#ffd166', .13, 2.2, .7), halo('#ffd166', 1.1, .8)) },
   silver: { make: () => all(round('#dfe6f2', '#ffffff', .12, .45), streak('#ffffff', .12, 3, .6), halo('#ffffff', .9, .6)), trail: ['#c9c6c2', .35, .6, false] },
@@ -189,6 +191,7 @@ export const LOOKS = {
   'Bone Dart': 'bonedart', 'Marrow Pierce': 'bonedart', 'Charnel Volley': 'bone', 'Rib-Splitter': 'bone', 'Rot Shot': 'rot', 'Grip of the Grave': 'ghosthand', 'Charnel Tide': 'ghostskull',
   'Wither': 'hexorb', 'Open the Vein': 'bloodclaw', 'Blood Fog': 'bloodcloud', 'Soul Siphon': 'soul',
   "Ancestors' Rebuke": 'ghostskull', 'Bind the Breath': 'soul', 'Thornlash': 'bramble', 'Grasping Roots': 'bramble',
+  'Ice Lance': 'icelance', 'Frost Touch': 'frostmote',
   'Censure': 'holy', 'Dawnbreak': 'holy', 'Dissonance': 'discordwave',
 };
 /* Two the game leaves flat only because it has no entry for them: Vashka's other spears all arc, and so do Howitzer's other shells.

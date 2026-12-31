@@ -86,11 +86,24 @@ function speckled(base, spots) {
   t.anisotropy = 8;
   return t;
 }
+function flagstones() {                                // a castle floor: cut slabs, some of them iced over
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 512;
+  seed = 11;
+  g.fillStyle = '#2f3a48'; g.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < 8; y++) for (let x = -1; x < 8; x++) {
+    const px = x * 64 + (y % 2) * 32;
+    g.fillStyle = ['#566476', '#5f6e81', '#4d5a6b', '#66768a'][Math.floor(rnd() * 4)]; g.fillRect(px + 1.5, y * 64 + 1.5, 61, 61);
+    if (rnd() < .3) { g.fillStyle = 'rgba(190,225,245,.3)'; g.beginPath(); g.ellipse(px + 32, y * 64 + 32, between(12, 28), between(8, 22), rnd() * 3, 0, 7); g.fill(); }
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(15, 15); t.anisotropy = 8;
+  return t;
+}
 const soils = {
   forest: speckled('#3d5434', ['#33482c', '#4a6239', '#574c35', '#62553b']),
   village: speckled('#6a5842', ['#5b4a37', '#78654b', '#54603a', '#80704f']),
   ruins: speckled('#565a5e', ['#4a4e54', '#64686a', '#4c5648', '#6d6f6c']),
   cave: speckled('#4c443e', ['#413a35', '#584e46', '#373230', '#61564b']),
+  castle: flagstones(),
 };
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 200).rotateX(-Math.PI / 2).translate(0, 0, -80), new THREE.MeshLambertMaterial());
 ground.receiveShadow = true;
@@ -142,12 +155,43 @@ const FIELDS = {
     scatter(g, new THREE.DodecahedronGeometry(1), lit('#6d625a'), back(34, 24, 78, () => ({ w: between(.3, 1.1), h: between(.2, .7) })));
     scatter(g, new THREE.OctahedronGeometry(1).translate(0, .8, 0), new THREE.MeshBasicMaterial({ color: '#fff' }), back(12, 64, 80, () => ({ w: between(.3, .6), h: between(.9, 2) })), ['#8fe0c8', '#ffc27a', '#a8b8ff']);
   },
+  // The frozen half of Direhold: a pillared hall with tall blue windows, banners, candles and ice coming down from the roof.
+  castle(g) {
+    const stone = lit('#fff'), greys = ['#66758a', '#5b697d', '#708096'], glow = (c) => new THREE.MeshBasicMaterial({ color: c });
+    scatter(g, box(150, 46, 3), stone, [{ x: 0, z: -96, w: 1, h: 1 }], ['#4a5769']);
+    const bays = Array.from({ length: 9 }, (_, i) => (i - 4) * 15);
+    scatter(g, box(5, 12, .5, 7), stone, bays.map((x) => ({ x, z: -94.2, w: 1.1, h: 1 })), ['#364254']);
+    scatter(g, new THREE.CylinderGeometry(2.75, 2.75, .5, 18, 1, false, 0, Math.PI * 2).rotateX(Math.PI / 2).translate(0, 19, 0), stone, bays.map((x) => ({ x, z: -94.2, w: 1, h: 1 })), ['#364254']);
+    scatter(g, box(3.9, 11.2, .5, 7.3), glow('#fff'), bays.map((x) => ({ x, z: -93.9, w: 1, h: 1 })), ['#8fc4e6', '#a9d6f0', '#7fb6dc']);
+    scatter(g, new THREE.CylinderGeometry(1.95, 1.95, .5, 18).rotateX(Math.PI / 2).translate(0, 18.5, 0), glow('#fff'), bays.map((x) => ({ x, z: -93.9, w: 1, h: 1 })), ['#a9d6f0', '#8fc4e6']);
+    scatter(g, box(.35, 13.4, .7, 7.2), stone, bays.map((x) => ({ x, z: -93.7, w: 1, h: 1 })), ['#364254']);
+    for (const y of [10, 13.4, 16.8]) scatter(g, box(3.9, .3, .7, y), stone, bays.map((x) => ({ x, z: -93.7, w: 1, h: 1 })), ['#364254']);
+    const cols = Array.from({ length: 10 }, (_, i) => ({ x: (i - 4.5) * 15, z: -84, w: 1, h: 1 }));
+    scatter(g, new THREE.CylinderGeometry(1.35, 1.5, 30, 12).translate(0, 15, 0), stone, cols, greys);
+    scatter(g, box(4.2, 1.5, 4.2), stone, cols, ['#57657a']);
+    scatter(g, box(3.6, 1, 3.6, 1.5), stone, cols, ['#6a7a90']);
+    const cloth = lit('#fff'); cloth.side = THREE.DoubleSide;
+    const flag = new THREE.Shape([[-1.5, 0], [1.5, 0], [1.5, -8], [0, -9.6], [-1.5, -8]].map(([x, y]) => new THREE.Vector2(x, y)));
+    scatter(g, new THREE.ShapeGeometry(flag).translate(0, 17, 1.75), cloth, cols.map((c) => ({ ...c })), ['#3b6d99', '#2f5a82']);
+    scatter(g, new THREE.OctahedronGeometry(.8).translate(0, 12.8, 1.95), glow('#d6f1ff'), cols.map((c) => ({ ...c, w: .9 })));
+    scatter(g, new THREE.ConeGeometry(.42, 5, 6).rotateX(Math.PI).translate(0, -2.5, 0), glow('#fff'), Array.from({ length: 46 }, () => ({ x: between(-70, 70), y: between(19, 25), z: -between(83, 91), w: between(.6, 1.7), h: between(.5, 1.7) })), ['#9fd0ea', '#bfe4f6', '#86bcdc']);
+    const shards = back(26, 62, 82, () => ({ w: between(.5, 1.4), h: between(.5, 1.8), turn: between(-.3, .3) }));
+    scatter(g, new THREE.ConeGeometry(.8, 3.6, 5).translate(0, 1.6, 0), lit('#fff'), shards, ['#a6d8f0', '#c6e8f8', '#8cc4e2']);
+    const stands = [-34, -22, 22, 34, -46, 46].map((x, i) => ({ x, z: i > 3 ? -58 : -72, w: 1, h: 1 }));
+    scatter(g, new THREE.CylinderGeometry(.12, .5, 5, 7).translate(0, 2.5, 0), lit('#38424f'), stands);
+    scatter(g, box(2.6, .2, .3, 4.9), lit('#38424f'), stands);
+    for (const dx of [-1.15, 0, 1.15]) {
+      scatter(g, new THREE.CylinderGeometry(.16, .16, .9, 7).translate(dx, 5.5, 0), lit('#e8eef4'), stands);
+      scatter(g, new THREE.ConeGeometry(.17, .7, 6).translate(dx, 6.3, 0), glow('#8fdcff'), stands);
+    }
+    scatter(g, new THREE.DodecahedronGeometry(1), stone, back(30, 24, 78, () => ({ w: between(.2, .8), h: between(.12, .4) })), ['#7b8a9c', '#b9d6e6', '#66758a']);
+  },
 };
 const grounds = {};
 const tint = new THREE.Color(), white = new THREE.Color('#fff');
 let fieldName = '', skyText = '';
 function syncField() {
-  const name = arena.dataset.wx === 'cave' ? 'cave' : FIELDS[arena.dataset.field] ? arena.dataset.field : 'forest';
+  const name = arena.dataset.wx === 'cave' ? (arena.dataset.dg === 'castle' ? 'castle' : 'cave') : FIELDS[arena.dataset.field] ? arena.dataset.field : 'forest';
   if (name !== fieldName) {
     fieldName = name;
     if (!grounds[name]) { seed = 7; grounds[name] = new THREE.Group(); FIELDS[name](grounds[name]); scene.add(grounds[name]); }
@@ -163,11 +207,11 @@ function syncField() {
   const hue = tint.clone(), top = Math.max(hue.r, hue.g, hue.b, .01);
   hue.multiplyScalar(1 / top);
   hemi.color.copy(white).lerp(hue, .3);
-  rim.color.set('#ff9a3c').lerp(hue, name === 'cave' ? .9 : .45);
+  rim.color.set('#ff9a3c').lerp(hue, arena.dataset.wx === 'cave' ? .9 : .45);
   const wx = arena.dataset.wx;
   // An evening sky: the game's own colour above, warming (or not, in bad weather) down to the skyline.
   const warm = { cave: 0, storm: .08, rain: .15, mist: .2, pall: .15, dusk: .2, starfall: .15, moon: .35, sun: .85 }[wx] ?? .6;
-  const high = tint.clone().multiplyScalar(name === 'cave' ? 1 : 2.2), low = high.clone().lerp(white, .12).lerp(new THREE.Color('#f0a45c'), warm);
+  const high = tint.clone().multiplyScalar(arena.dataset.wx === 'cave' ? 1 : 2.2), low = high.clone().lerp(white, .12).lerp(new THREE.Color('#f0a45c'), warm);
   const g = skyArt.getContext('2d'), s = g.createLinearGradient(0, 0, 0, 30);
   s.addColorStop(0, `#${high.getHexString()}`); s.addColorStop(1, `#${low.getHexString()}`);
   g.fillStyle = s; g.fillRect(0, 0, 4, 128);
