@@ -11349,7 +11349,7 @@ function expRandInt(n) {
 const expMaps = () => (profile.expMaps ||= {});
 const expMapPrice = (e) => (e && !e.freeMap ? e.mapPrice || 0 : 0);
 const expOwnsMap = (id) => { const e = expeditionById(id); return !!(e && (e.freeMap || expMaps()[id])); };
-const expHasMap = () => { const e = expRun(); return !!(e && expOwnsMap(e.id)); };
+const expHasMap = () => { const e = expRun(); return !!(e && (expOwnsMap(e.id) || expState()?.sketch)); };   // 3D COPY ONLY: or a sketch spent on this run
 function buyExpMap(id) {
   const e = expeditionById(id), price = expMapPrice(e);
   if (!e || !price || expOwnsMap(id) || profile.gold < price) return false;
@@ -11357,6 +11357,37 @@ function buyExpMap(id) {
   expMaps()[id] = true;
   saveProfile();
   return true;
+}
+/* 3D COPY ONLY: SKETCHES. Elder Ysolde's charcoal copies: the same map for a quarter of the price, good for one
+   run. It is spent the moment the warband sets out with it (won, lost or abandoned), and it is never spent
+   unasked: the Gate offers "with" and "without". Whoever owns the surveyors' map has no use for one. */
+const SKETCH_MAX = 5;
+const expSketches = () => (profile.expSketches ||= {});
+const expSketchCount = (id) => expSketches()[id] || 0;
+const expSketchPrice = (e) => Math.round(expMapPrice(e) / 20) * 5;
+function buyExpSketch(id) {
+  const e = expeditionById(id), price = expSketchPrice(e);
+  if (!e || !price || expOwnsMap(id) || expSketchCount(id) >= SKETCH_MAX || profile.gold < price) return false;
+  walletSpend(price, `expsketch:${id}`);
+  expSketches()[id] = expSketchCount(id) + 1;
+  saveProfile();
+  return true;
+}
+const EXP_SKETCH_ICON = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h19l-1.5 3 1.5 3-1 4 1 4-1.5 4 1.5 4H7l1-4-1.5-4 1-4L6 11l1.5-3z" fill="#efe6cf" stroke="#4a4038" stroke-width="1.3" stroke-linejoin="round"/><path d="M11 10h6v4h-6zM20 13h4v5h-4zM12 20h7v4h-7zM17 12h3M22 18v4h-3M14 14v6" fill="none" stroke="#3a332d" stroke-width="1.3"/><path d="M11.5 22.5l4-10 5 1.5" fill="none" stroke="#b3261e" stroke-width="1.3" stroke-dasharray="1.2 1.8" stroke-linecap="round"/></svg>';
+const sketchName = (id) => `Sketch of ${expeditionById(id)?.name || 'a lost place'}`;
+const SKETCH_DESC = 'Shows the whole map for one run. Used up when you set out with it.';
+function expSketchShelf() {
+  const forSale = EXPEDITIONS.filter((e) => expMapPrice(e));
+  if (!profile.hero || !forSale.length) return '';
+  return `<h3 class="shelfHead">The Elder's sketches</h3><div class="wares">${forSale.map((e) => {
+    const price = expSketchPrice(e), n = expSketchCount(e.id), own = expOwnsMap(e.id), full = n >= SKETCH_MAX, ok = !own && !full && profile.gold >= price;
+    return `<div class="ware${own ? ' worn' : ''}"><div class="ico">${EXP_SKETCH_ICON}</div>
+      <strong>${sketchName(e.id)}</strong><p>${EXP_ENVIRONMENTS[e.env] || 'Expedition'} · from level ${e.minLv}. ${SKETCH_DESC}</p>
+      <div class="buy"><span class="note">${own ? 'You own the full map' : `You have <b>${n}</b>/${SKETCH_MAX}`}</span>
+        <button class="btn small${ok ? ' primary' : ''}" type="button" data-k="sketchbuy:${e.id}"${ok ? '' : ' disabled'}>${own ? 'Not needed' : full ? 'Your pack is full' : `Buy for ${price} gold`}</button></div>
+    </div>`;
+  }).join('')}</div>
+    <p class="note">Charcoal on thin paper: a sketch lasts <b>one expedition</b>. Odo sells surveyors' maps at the Market that you keep.</p>`;
 }
 const EXP_MAP_ICON = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7l9-3 8 3 9-3v21l-9 3-8-3-9 3z" fill="#e4d7b4" stroke="#5a4428" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 4v21M20 7v21" stroke="#5a4428" stroke-width="1.2" opacity=".7"/><path d="M6 12q4 3 4 7M23 11q2 4 5 5" fill="none" stroke="#8a7048" stroke-width="1"/><path d="M15.5 14.5l2.6 2.6M18.1 14.5l-2.6 2.6" stroke="#c0303f" stroke-width="2" stroke-linecap="round"/></svg>';
 /* The Market's map shelf. Only expeditions that HAVE a price appear — the
@@ -11388,7 +11419,7 @@ const expBossMult = (e) => 1 + EXP_DEPTH_BOSS * expDepth(e.id);
 // What the vault pays for being this far down.
 const expRewardMult = (e) => 1 + EXP_DEPTH_REWARD * expDepth(e.id);
 
-function startExpedition(id) {
+function startExpedition(id, withSketch) {   // 3D COPY ONLY: withSketch
   const e = expeditionById(id);
   if (!profile.hero || state.team.length !== TEAM_SIZE) { state.screen = 'select'; render(); window.scrollTo(0, 0); return; }
   if (!e || heroLevel() < e.minLv || state.runPending) return;
@@ -11411,6 +11442,7 @@ function startExpedition(id) {
     boss: { phase: 0, hp: null, loc: e.bossStart || null, followers: null, slain: false, escaping: false },
     bossInFight: false,
   };
+  if (withSketch && !expOwnsMap(id) && expSketchCount(id) > 0) { expSketches()[id]--; state.exp.sketch = true; }   // 3D COPY ONLY: spent here
   state.level = heroLevel();
   profile.stats.runs++; saveProfile();
   expEnterChamber(e.entry, { initial: true });
@@ -14812,8 +14844,9 @@ const KEEPERS = {
       'Six banners have marched past this hut. Each fought differently. Each bled the same.',
       'Watch the sky. The weather picks favorites, and it is never shy about it.',
       'The mountain is restless tonight. It always is. That is how we know it is alive.',
+      () => (EXPEDITIONS.some((e) => expMapPrice(e) && heroLevel() >= e.minLv && !expOwnsMap(e.id)) ? 'Going below? I walked those halls once. Let me draw you what I remember. It will not last, but nor do most who go in blind.' : null),
     ],
-    react: [] },
+    react: ['Keep it dry, child. Charcoal forgets faster than I do.', 'Turn left where I have smudged it. Or was it right?', 'There. One road in, and with luck, one road out.'] },
   jeweler: { id: 'vesna', name: 'Vesna Glimmerglass', title: 'Jeweler', at: [1790, 700], flip: true,
     greet: [
       'Every stone here drank the mountain\'s fire. Wear one, and a little of that fire is yours.',
@@ -15734,7 +15767,11 @@ const PLACE_BODY = {
         <small class="cond">🗺️ <b>Expedition</b> — forked chambers, a 45-second decision timer, and only one re-entry per chamber.</small>
         ${e.firstClear ? `<small class="reward">${d ? 'Each clear: a random gem' : `First clear: a ${TRINKETS[e.firstClear].name}`}</small>` : ''}
         ${descent}
-        <button class="btn${open ? ' primary' : ''}" type="button" data-k="expedition:${e.id}"${open ? '' : ' disabled'}>${open ? 'Set out' : `Unlocks at level ${e.minLv}`}</button>
+        ${open && !expOwnsMap(e.id) ? (expSketchCount(e.id)
+          ? `<small class="cond">📜 You carry <b>${expSketchCount(e.id)}</b> of Elder Ysolde's sketches. Setting out with one uses it up.</small>
+        <button class="btn primary" type="button" data-k="sketchrun:${e.id}">Set out with a sketch</button>`
+          : `<small class="cond">📜 You have no map. Elder Ysolde sells a one-run sketch, and Odo sells a map you keep.</small>`) : ''}
+        <button class="btn${open && (expOwnsMap(e.id) || !expSketchCount(e.id)) ? ' primary' : ''}" type="button" data-k="expedition:${e.id}"${open ? '' : ' disabled'}>${!open ? `Unlocks at level ${e.minLv}` : expOwnsMap(e.id) || !expSketchCount(e.id) ? 'Set out' : 'Set out without one'}</button>
       </div>`;
     }).join('');
     // No warband row here: they are already standing on the gate road outside (GATE_SPOTS).
@@ -15973,7 +16010,7 @@ const PLACE_BODY = {
   },
 
   elder() {
-    return `${codexHTML()}
+    return `${expSketchShelf()}${codexHTML()}
       <p class="note">Ysolde keeps a hand-drawn map of the Ashlands nailed above her hearth: six banners, one road, and every ruin along it.
         <a href="map.html" target="_blank" rel="noopener">Study the map</a>.</p>`;
   },
@@ -16287,12 +16324,14 @@ function inventoryHTML(close) {
       tile(ITEM_ICON[k], ITEMS[k].name, `isel:loot-item:${k}`, ' loot', n)),
     ...Object.keys(st.stones || {}).filter((sid) => st.stones[sid] > 0).sort().map((sid) =>
       tile(stoneIcon(sid), stoneName(sid), `isel:stone-gem:${sid}`, ' loot', st.stones[sid])),
+    ...Object.keys(expSketches()).filter((id) => expSketchCount(id) > 0).map((id) =>   // 3D COPY ONLY
+      tile(EXP_SKETCH_ICON, sketchName(id), `isel:loot-sketch:${id}`, ' loot', expSketchCount(id))),
   ].join('');
   // The selected item's details: its name, each bonus as a bullet, and what you can do with it.
   let detail = '';
   if (sel) {
     const [wk, key] = sel.split(':'), [where, kind] = wk.split('-');
-    const def = kind === 'gem' ? { name: stoneName(key), bonus: stoneBonus(key) } : { wp: ARMORY, eq: EQUIPMENT, t: TRINKETS, item: ITEMS }[kind]?.[key];
+    const def = kind === 'gem' ? { name: stoneName(key), bonus: stoneBonus(key) } : kind === 'sketch' ? { name: sketchName(key), desc: SKETCH_DESC } : { wp: ARMORY, eq: EQUIPMENT, t: TRINKETS, item: ITEMS }[kind]?.[key];
     if (def) {
       const lines = def.bonus && wepLines(def.bonus).length ? wepLines(def.bonus) : [def.desc];
       // A weapon can be refused for three reasons, told apart in fitsWeapon's own order: no hands
@@ -16317,7 +16356,7 @@ function inventoryHTML(close) {
           : `Cut for ${FACTIONS[def.faction]?.name || 'another faction'}: ${name} can't wear it.`)
         : kind === 't' && def.mana && !hasMana(cid) ? `${name} has no mana, so this does nothing for them.` : '';
       const act = where === 'slot' ? `<button class="btn small" type="button" data-k="iunq:${kind}">Put back in the bag</button>`
-        : where === 'loot' ? '<span class="note">Used in battle from your satchel.</span>'
+        : kind === 'sketch' ? '<span class="note">Used at the Expeditions gate, when you set out.</span>' : where === 'loot' ? '<span class="note">Used in battle from your satchel.</span>'
         : where === 'stone' ? (() => {
             const [, g] = stoneParts(key), n = stonesHeld(key);
             if (g >= 3) return `<span class="note">${n} held. Perfect is the finest grade. Socket it into a weapon or kit.</span>`;
@@ -18199,6 +18238,7 @@ function villageAction(k) {
   if (verb === 'hunt') return startHunt(arg);
   if (verb === 'dungeon') return startDungeon(arg);
   if (verb === 'expedition') return startExpedition(arg);
+  if (verb === 'sketchrun') return startExpedition(arg, true);   // 3D COPY ONLY
   if (verb === 'continue') { state.runPending = false; state.battle++; return startBattle(false); }
   // The Arena quests button: Roska and his jobs in place of the warband, or back. Opens at the top, on him.
   if (verb === 'aquests') { state.arenaQuests = !state.arenaQuests; render(); $('#placePanel').scrollTop = 0; return; }
@@ -18289,6 +18329,7 @@ function villageAction(k) {
   else if (verb === 'sgo') return startSpar();
   else if (verb === 'craft') { const line = craft(arg); if (line) { state.craftNews = line; if (line.startsWith('Crafted')) keeperReact('workshop'); } }
   else if (verb === 'salv') { const line = salvage(arg, arg2); if (line) { state.craftNews = line; keeperReact('workshop'); } }
+  else if (verb === 'sketchbuy') { if (buyExpSketch(arg)) { keeperReact('elder'); questEvent('buy'); } }   // 3D COPY ONLY
   else if (verb === 'mapbuy') { if (buyExpMap(arg)) { keeperReact('market'); questEvent('buy'); } }
   else if (verb === 'tbuy') { if (buyTome()) { keeperReact('market'); questEvent('buy'); state.tomeNews = 'Bought. It waits for you at home, or read it right here.'; } }
   else if (verb === 'tread') { const line = readTome(); if (line) state.tomeNews = line; }
