@@ -4540,20 +4540,21 @@ const EXP_RUNE_KEYS = Object.keys(EXP_RUNES);
    rather than kept as eight files in skills/: the play-mirror builds that folder from the last
    commit, so art that lives in this file can never go live with its picture missing.
    The marks lean on the Elder Futhark the vault's carvers would have known. */
+// 3D COPY ONLY: eight colours that cannot be mistaken for one another (three of them used to be near-identical blues).
 const RUNE_GLYPH = {
-  might:   ['#ff9a5a', 'M16 31 L16 10 M16 10 L10 17 M16 10 L22 17'],                               // Tiwaz, the spear
-  vigor:   ['#86d98a', 'M10 31 L10 15 Q16 8 22 15 L22 31'],                                        // Uruz, the ox
-  haste:   ['#7ec8ff', 'M21 9 L11 21 L17 21 L12 32'],                                              // Sowilo, the bolt
-  aegis:   ['#9fc6ff', 'M16 32 L16 19 M16 19 L9 10 M16 19 L23 10'],                                // Algiz, the raised hand
-  mending: ['#8fe0b0', 'M11 31 L11 9 L18 9 Q24 14 18 20 L11 20 M18 20 Q25 26 18 31 L11 31'],       // Berkano, the growing
-  edge:    ['#ffd166', 'M21 9 L11 20 L21 31 M12 20 L22 20'],                                       // Kaunan, the torch
-  warding: ['#c7a6ff', 'M16 8 L16 32 M10 14 L22 14 M10 26 L22 26'],                                // Isa, barred twice
-  bulwark: ['#8ab4e8', 'M16 8 L24 12 V22 Q24 29 16 32 Q8 29 8 22 V12 Z'],                          // the shield itself
+  might:   ['#ff4a36', 'M16 31 L16 10 M16 10 L10 17 M16 10 L22 17'],                               // Tiwaz, the spear
+  vigor:   ['#46cf4a', 'M10 31 L10 15 Q16 8 22 15 L22 31'],                                        // Uruz, the ox
+  haste:   ['#2fd8f5', 'M21 9 L11 21 L17 21 L12 32'],                                              // Sowilo, the bolt
+  aegis:   ['#3f78ff', 'M16 32 L16 19 M16 19 L9 10 M16 19 L23 10'],                                // Algiz, the raised hand
+  mending: ['#ff86c4', 'M11 31 L11 9 L18 9 Q24 14 18 20 L11 20 M18 20 Q25 26 18 31 L11 31'],       // Berkano, the growing
+  edge:    ['#ffcb2e', 'M21 9 L11 20 L21 31 M12 20 L22 20'],                                       // Kaunan, the torch
+  warding: ['#a45cff', 'M16 8 L16 32 M10 14 L22 14 M10 26 L22 26'],                                // Isa, barred twice
+  bulwark: ['#ff9226', 'M16 8 L24 12 V22 Q24 29 16 32 Q8 29 8 22 V12 Z'],                          // the shield itself
 };
 function expRuneArt(key) {
   const g = RUNE_GLYPH[key] || RUNE_GLYPH.might;
   return `<svg class="runeart" viewBox="0 0 32 40" aria-hidden="true">
-    <path class="stone" d="M7 2 L25 3 L28 35 Q16 39 4 36 Z"/>
+    <path class="stone" d="M7 2 L25 3 L28 35 Q16 39 4 36 Z" style="fill:color-mix(in srgb, ${g[0]} 42%, #1c202b);stroke:${g[0]}"/>
     <path class="cut" d="${g[1]}" style="stroke:${g[0]};filter:drop-shadow(0 0 2.5px ${g[0]}aa)"/></svg>`;
 }
 const EXP_RUNE_OFFER = 3;   // §7.1.2 three physical runes per selection, of which one is kept

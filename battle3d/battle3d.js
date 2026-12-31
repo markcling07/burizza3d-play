@@ -8,6 +8,7 @@ import { GLTFLoader } from './vendor/addons/loaders/GLTFLoader.js';
 import { clone as cloneRig } from './vendor/addons/utils/SkeletonUtils.js';
 import { makeShot, animate, softDot, LOOKS, LOBS, FACES_YOU } from './shots.js';
 import { makeEffects } from './effects.js';
+import { makeRunes } from './runes.js';
 import { dress, grainOn } from './finish.js';
 
 const HERE = new URL('.', import.meta.url).href;
@@ -960,6 +961,7 @@ function tick(ms) {
   for (const h of heroes.values()) { const el = h && actorEl(h.u); if (el) h.sync(el, frame, dt); }
   try { fly(frame, dt); } catch (e) { if (!fly.told) { fly.told = true; console.error(e); } }
   effects.frame(dt);
+  try { runes.frame(dt); } catch (e) { if (!runes.told) { runes.told = true; console.error(e); } }
   renderer.shadowMap.needsUpdate = (turn = !turn);       // shadows move at half speed: nobody sees it, and they cost as much as the picture
   renderer.render(scene, camera);
   ease(dt);
@@ -979,5 +981,6 @@ function show(v) {
 btn.onclick = () => { show(!on); try { localStorage.setItem('burizza3d', on ? '1' : '0'); } catch { /* not saved, still switched */ } };
 show(on);
 effects.warm(renderer);
+const runes = makeRunes({ scene, heroes, seenAt, pxPerUnit, field: () => ({ W, H }), isOn: () => on && state.screen === 'battle' });
 requestAnimationFrame(tick);
-window.B3D = { effects, heroes, flying, storms, swords, scene, camera, renderer, THREE, INFO, get fps() { return fps; }, get on() { return on; } };   // for testing
+window.B3D = { effects, runes, heroes, flying, storms, swords, scene, camera, renderer, THREE, INFO, get fps() { return fps; }, get on() { return on; } };   // for testing
