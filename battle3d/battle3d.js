@@ -572,6 +572,23 @@ const wrap = (name, make) => { const old = game[name]; if (typeof old !== 'funct
 const current = (u, sk) => sk || doing.get(u)?.sk;
 const markOf = (u, tg) => tg || doing.get(u)?.t || null;
 
+// The words and numbers over a fighter's head. battle3d.css makes them big; here the ones that call out a double attack, a counter or a
+// miss are marked so they can stand out, several at once are spaced for the bigger letters, and none runs off the side of the field.
+const CALLS = { 'Double Attack!': 'twice', 'Counter!': 'back', 'Riposte!': 'back', Miss: 'gone' };
+wrap('float', (old) => function (u, text, kind) {
+  old(u, text, kind);
+  if (!on) return;
+  const all = document.querySelectorAll(`#u-${u.uid} .upic > .float`), el = all[all.length - 1];
+  if (!el || el.textContent !== String(text)) return;
+  if (CALLS[text]) el.classList.add('call', CALLS[text]);
+  if (all.length > 1) el.style.marginTop = `${(all.length - 1) * (arena.clientWidth < 700 ? 20 : 30)}px`;
+  const a = arena.getBoundingClientRect(), b = el.getBoundingClientRect(), k = b.width / (el.offsetWidth || 1) || 1;
+  const off = b.left < a.left + 4 ? a.left + 4 - b.left : b.right > a.right - 4 ? a.right - 4 - b.right : 0;
+  if (off) el.style.marginLeft = `${parseFloat(el.style.marginLeft || 0) + off / k}px`;
+  const low = a.top + (innerHeight < 541 ? 62 : 34) - b.top;                // clear of the weather pill and the buttons along the top
+  if (low > 0) el.style.marginTop = `${parseFloat(el.style.marginTop || 0) + low / k}px`;
+});
+
 // The Salvage Bot shoots from where it stands, with the Scrapbot's beam, instead of walking up to its target. Changed here, for the 3D game only.
 SUMMONS.deathbot.role = 'ranged';
 PROJ_ATTACK.deathbot = PROJ_SKILL['Overload Burst'] = PROJ_ATTACK.scrapbot;

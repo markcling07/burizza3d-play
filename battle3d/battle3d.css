@@ -199,3 +199,23 @@
   .overlay.stones.casketopen .expExits { grid-template-columns: 1fr 1fr; gap: 4px; }
 }
 @media (orientation: landscape) and (max-height: 540px) { .overlay.exproom.stones .runepane { top: calc(var(--ay, 0px) + 34px); height: calc(var(--ah, 0px) - 38px); } .overlay.stones:not(.casketopen) .expExits li { min-height: 0; } .overlay.stones:not(.casketopen) .expExits button { min-height: 0; } .overlay.stones:not(.casketopen) .runeart { flex: 1 1 0; } .overlay.stones .runeheld { flex-direction: row; } .overlay.stones .runeheld .runeart { flex: 0 0 34%; height: 100%; } .overlay.exproom.stones .rtext .etype { font-size: .62rem; margin: 0; } .overlay.stones .rtext, .overlay.stones .runeheld .rtext { padding: 3px 6px !important; } .overlay.stones .runepane > .btn { margin-top: 3px !important; } .overlay.stones .runeheld { margin-bottom: 3px; } }
+
+/* ---- damage numbers and battle words: big, bright and outlined, so they read over any champion and any ground ---- */
+.arena.on3d .unit:has(.upic > .float) { z-index: 90 !important; }
+.arena.on3d .float { top: -4%; z-index: 9; font-weight: 800; line-height: 1.1; font-size: clamp(18px, 2.5cqw, 29px); letter-spacing: .01em;
+  text-shadow: -1.5px -1.5px 0 #140d1a, 1.5px -1.5px 0 #140d1a, -1.5px 1.5px 0 #140d1a, 1.5px 1.5px 0 #140d1a, 0 2px 0 #140d1a, 0 -2px 0 #140d1a, 2px 0 0 #140d1a, -2px 0 0 #140d1a, 0 3px 7px #000c; }
+.arena.on3d .float.dmg { color: #fff; } .arena.on3d .unit.p .float.dmg { color: #ff9a86; }     /* white: they are hurt. red: you are */
+.arena.on3d .float.crit { color: #ffd23e; font-size: clamp(23px, 3.5cqw, 41px); }
+.arena.on3d .float.heal, .arena.on3d .float.good { color: #86f593; } .arena.on3d .float.dot { color: #ffb050; } .arena.on3d .float.mpf { color: #8cc8ff; }
+.arena.on3d .float:is(.fx, .good, .mpf, .xpf) { font-size: clamp(14px, 1.75cqw, 20px); } .arena.on3d .float.fx { color: #ecd4ff; }
+.arena.on3d .float.miss { color: #dcecff; font-size: clamp(16px, 2.1cqw, 24px); }
+.arena.on3d .float.call { font-size: clamp(18px, 2.6cqw, 30px); z-index: 10; }
+.arena.on3d .float.call.twice { color: #ffd23e; } .arena.on3d .float.call.back { color: #63e6ff; } .arena.on3d .float.call.gone { color: #fff; font-style: italic; }
+.arena.on3d .float.tick { font-size: clamp(14px, 1.8cqw, 21px); } .arena.on3d .float.tick.crit { font-size: clamp(16px, 2.1cqw, 24px); }
+@media (prefers-reduced-motion: no-preference) {
+  .arena.on3d .float { animation: say3d 1.28s ease-out forwards; } .arena.on3d .float.tick { animation-duration: .9s; }
+}
+@keyframes say3d {                                                               /* pops in, stays long enough to read, then lifts away */
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(.6); } 10% { opacity: 1; transform: translate(-50%, 0) scale(1.18); } 18% { transform: translate(-50%, -2px) scale(1); }
+  70% { opacity: 1; transform: translate(-50%, -18px); } 100% { opacity: 0; transform: translate(-50%, -34px); }
+}
